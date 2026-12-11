@@ -1,0 +1,11 @@
+@font-face{font-family:"Workshop GB Local";src:local("LXGW WenKai Mono GB"),local("LXGWWenKaiMonoGB-Regular"),local("霞鹜文楷等宽 GB");font-display:swap}
+:root{--workshop-font:"LXGW WenKai Mono GB","Workshop GB Local","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+html,body,.leaflet-container,.leaflet-tooltip,.leaflet-control,.leaflet-popup-content,.leaflet-control-layers-list,button,input,select,textarea,pre,code{font-family:var(--workshop-font)}
+.area-name-anchor{pointer-events:none}
+.area-name-row{position:absolute;width:max-content;transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;pointer-events:none}
+.area-name-row .area-name{box-sizing:border-box;pointer-events:auto;white-space:nowrap;background:#143c35ec;color:#d5fff1;border:1px solid #6baf99;border-radius:4px;padding:2px 6px;line-height:1.25;font:normal 12px/1.25 var(--workshop-font);box-shadow:0 1px 3px #0a211a66;cursor:pointer}
+.area-name-row .area-name.raw{background:#25323bec;color:#e0e7ef;border-color:#8595a4}
+.area-name-row .area-name.town{background:#493925e8;color:#ffdb93;border-color:#ab834a}
+.area-name-row .area-name:is([aria-pressed=true],:hover,:focus-visible){outline:2px solid #fff;outline-offset:1px}
+.area-name-row.compact .area-name{width:9px;height:9px;min-width:0;padding:0;overflow:hidden;border-radius:50%;font-size:0}
+.area-name-row.compact .map-trace{position:absolute;left:calc(100% + 3px)}

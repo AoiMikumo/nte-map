@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "workshopVersion": "3.0",
+  "regions": {
+    "dataVersion": "1.5",
+    "file": "data/海塔地图-区域区界-1.5.json"
+  },
+  "transport": {
+    "dataVersion": "1.5.6",
+    "file": "data/海塔地图-路网与站组站位-1.5.6.json"
+  },
+  "basemap": {
+    "mapVersion": "1.4",
+    "variant": "public",
+    "rect": [
+      2167,
+      2206,
+      13603,
+      20890
+    ],
+    "maxNativeZoom": 6,
+    "assetRoot": "assets/basemap-1.4-public-6f811e9d6f9c"
+  }
+}

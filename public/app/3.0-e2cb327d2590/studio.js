@@ -1,0 +1,438 @@
+'use strict';
+const P=WorkshopProject, $=id=>document.getElementById(id);
+const PUBLIC=typeof HaitaPublic!=='undefined' || !!window.HAITA_PACKAGE;
+const STORE='haita.workshop.v2.project', AGREEMENT='haita.workshop.v2.agreement';
+let bundle, net, routing, project, stations, baseIds, baseDraw, map, overlay;
+let addRegionControl;
+let showOverviewNames=true;
+let showD=PUBLIC;
+function setShowD(on){
+  showD=on;
+  if(on)stationTypeFilter.add('D');else stationTypeFilter.delete('D');
+  for(const frame of frames.values())frame.contentWindow?.syncDVisibility?.(on);
+  if(!on&&(net?.stationGroups.some(g=>g.id===selectedGroup&&g.类==='D')||project?.groups.some(g=>g.id===selectedGroup))){selectedGroup='';mode='';}
+  render();
+}
+let tab='overview', selectedKey='', selectedRoute='', selectedGroup='', mode='', seqIndex=-1;
+let visible=new Set(['公交']), focused=false, filter='', timer, storageBase=null, history=[];
+let officialDirections=new Map();
+let revision=0, modalLocked=false, unreadableDesign=false;
+const frames=new Map(), views=new Map();
+const selectedLine=()=>project.lines.find(l=>P.lineKey(l)===selectedKey);
+const direction=()=>selectedLine()?.方向.find(d=>d.route===selectedRoute);
+const activeIds=()=>new Set(stations.keys());
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+function button(title,fn,cls=''){const n=el('button',cls,title);n.type='button';n.onclick=fn;return n;}
+function box(cls,...children){const n=el('div',cls);n.append(...children.filter(Boolean));return n;}
+function field(label,input){const n=el('label','field',label);n.append(input);return n;}
+function input(value,type='text'){const n=el('input');n.type=type;n.value=value??'';return n;}
+function select(options,value){const n=el('select');for(const [v,t] of options){const o=el('option','',t);o.value=v;n.append(o);}n.value=value;return n;}
+function check(label,checked,onchange){const n=el('label','checkrow'),c=input('','checkbox');c.checked=checked;c.onchange=()=>onchange(c.checked);n.append(c,document.createTextNode(label));return n;}
+function head(title,action){return box('section-head',el('h1','',title),action);}
+function toast(message){$('toast').hidden=false;$('toast').textContent=message;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,4500);}
+function dialog(title,...nodes){$('dialog-body').replaceChildren(el('h2','',title),...nodes);if(!$('dialog').open)$('dialog').showModal();}
+function closeDialog(){if(!modalLocked)$('dialog').close();}
+function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+const storedDesign=value=>JSON.stringify({工坊版本:P.version,format:P.format,数据版本:net.meta.数据版本,project:value});
+function checkStorageBase(){
+  if(localStorage.getItem(STORE)!==storageBase)throw Error('其他页面已有更新，请先导出本页设计，再刷新重试');
+}
+function save(){
+  revision++;
+  if(!PUBLIC){$('save-status').textContent='路网草稿自动保存 · 其他编辑限本页';return;}
+  try{
+    if(unreadableDesign)throw Error('已保留原浏览器设计。本页修改可另行导出。');
+    checkStorageBase();
+    const json=storedDesign(project);
+    localStorage.setItem(STORE,json);storageBase=json;unreadableDesign=false;$('save-status').textContent='已保存到本浏览器';
+  }catch(e){$('save-status').textContent=e.name==='Error'?e.message:'浏览器保存失败，请导出备份';}
+}
+function persistCleanup(next,writeDesign,clearAgreement){
+  checkStorageBase();
+  const empty=!next.lines.length&&!next.groups.length&&Object.keys(next).length===2;
+  const json=writeDesign&&!empty?storedDesign(next):null;
+  const agreement=clearAgreement?localStorage.getItem(AGREEMENT):null;
+  if(agreement!==null)localStorage.removeItem(AGREEMENT);
+  try{
+    if(writeDesign){
+      if(json===null)localStorage.removeItem(STORE);else localStorage.setItem(STORE,json);
+      storageBase=json;unreadableDesign=false;
+    }
+  }catch(e){
+    // 设计和同意记录分键保存。设计写入失败时恢复原同意记录，允许重试。
+    if(agreement!==null){
+      try{localStorage.setItem(AGREEMENT,agreement);}
+      catch{throw Error('设计清理失败。同意记录已清除，下次打开时需重新确认。');}
+    }
+    throw e;
+  }
+}
+function checkpoint(){history.push(P.copy(project));if(history.length>24)history.shift();}
+function undo(){if(!history.length)return;const previous=project.groups;project=history.pop();mode='';seqIndex=-1;indexStations();syncImportedStations(previous);save();render();}
+function indexStations(){
+  baseIds=new Set(net.stationGroups.flatMap(g=>g.站位.map(p=>String(p.id))));
+  stations=new Map();
+  for(const g of net.stationGroups)for(const p of g.站位)stations.set(String(p.id),{...p,id:String(p.id),name:g.名称,group:g.id,snap:net.stationSnaps[p.id],c:g.类});
+  for(const g of project.groups)for(const p of g.poles)stations.set(p.id,{...p,name:g.name,group:g.id,c:'D'});
+}
+function reviewStops(ids){for(const l of project.lines)for(const d of l.方向)if(d.path?.length&&d.stops.some(id=>ids.has(id)))d.review=true;}
+function sessionNetwork(){
+  if(!project.groups.length)return net;
+  const data={...net,stationGroups:[...net.stationGroups],stationSnaps:{...net.stationSnaps},stationOriginals:{...net.stationOriginals},stations:[...net.stations]};
+  for(const g of project.groups){
+    const poles=g.poles.map(({id,x,y,snap})=>{
+      if(snap)data.stationSnaps[id]=snap;
+      data.stationOriginals[id]={x,y,来源:'导入的自定义站位'};
+      data.stations.push({id,x,y,n:g.name,c:'D'});
+      return {id,x,y};
+    });
+    data.stationGroups.push({id:g.id,名称:g.name,类:'D',临时:true,备注:'',站位:poles});
+  }
+  return data;
+}
+function syncImportedStations(previous){
+  if(PUBLIC||P.equal(previous,project.groups))return;
+  const data=sessionNetwork();
+  frames.get('stations')?.contentWindow.syncImportedGroups?.(previous.map(g=>g.id),project.groups.map(g=>g.id),data);
+  frames.get('roads')?.contentWindow.updateStationLayer?.(data.stations);
+}
+window.EditingData=EditingFormat;
+function editingTransport(overrides={}){return EditingFormat.transport({...sessionNetwork(),basemapVersion:bundle.transportBase?.basemapVersion,...overrides});}
+function installSession(){
+  const registeredRegions=bundle.calibration;
+  const initialRoads={junctions:net.junctions,segments:net.segments,旧号映射:net.旧号映射};
+  let calibrationRequested=initialRoads.segments.some(s=>s.标定==='待标定');
+  const draftKey='haita.road-calibration.'+net.meta.数据版本+'.'+MapGeometry.signature(initialRoads);
+  let stored=null,restoring=false;
+  function persistRoads(){
+    if(restoring)return;
+    try{
+      if(localStorage.getItem(draftKey)!==stored)throw Error('另一个窗口已更新路网草稿。本页仍可导出，刷新可载入最新草稿。');
+      const json=P.equal(initialRoads,{junctions:net.junctions,segments:net.segments,旧号映射:net.旧号映射})?null:
+        JSON.stringify({schemaVersion:1,workshopVersion:P.version,dataVersion:net.meta.数据版本,calibrationRequested,roadDraft:(()=>{const {junctions,roads,editing}=editingTransport();return {junctions,roads,editing};})()});
+      if(json===null)localStorage.removeItem(draftKey);else localStorage.setItem(draftKey,json);
+      stored=json;
+      return '';
+    }catch(e){const warning=e.name==='Error'?e.message:'浏览器路网草稿保存失败，请导出路网原稿';toast(warning);return warning;}
+  }
+  window.WorkshopSession={
+    areaVersion:bundle.areaVersion,
+    get showD(){return showD;},setShowD,
+    addRegionControl,
+    get registeredRegions(){return P.copy(registeredRegions);},
+    get rawRegions(){return P.copy(bundle.regions);},
+    get calibration(){return P.copy(bundle.calibration);},
+    updateCalibration(model,areas){bundle.calibration=P.copy(model);addRegionControl.update(areas);},
+    get network(){return sessionNetwork();},
+    get originalRoads(){return P.copy(initialRoads);},
+    get calibrationRequested(){return calibrationRequested;},
+    updateStations(groups,snaps,originals){
+      groups=P.copy(groups);snaps=P.copy(snaps);originals=P.copy(originals);
+      const imported=new Set(project.groups.map(g=>g.id));
+      const editable=groups.filter(g=>imported.has(g.id)).map(g=>({...project.groups.find(old=>old.id===g.id),id:g.id,name:g.名称,类:'D',poles:g.站位.map(p=>({...p,snap:snaps[p.id]||null}))}));
+      const importedChanged=!P.equal(editable,project.groups);
+      for(const g of editable)for(const p of g.poles){delete snaps[p.id];delete originals[p.id];}
+      groups=groups.filter(g=>!imported.has(g.id));
+      if(!importedChanged&&P.equal(groups,net.stationGroups)&&P.equal(snaps,net.stationSnaps)&&P.equal(originals,net.stationOriginals))return;
+      const old=stations;
+      project.groups=editable;
+      net.stationGroups=groups;net.stationSnaps=snaps;net.stationOriginals=originals;
+      net.stations=groups.flatMap(g=>g.站位.map(p=>({id:p.id,x:p.x,y:p.y,n:g.名称,c:g.类})));
+      indexStations();const changed=new Set();
+      for(const [id,s] of old){const n=stations.get(id);if(!n||s.x!==n.x||s.y!==n.y||!P.equal(s.snap,n.snap))changed.add(id);}
+      reviewStops(changed);frames.get('roads')?.contentWindow.updateStationLayer?.(sessionNetwork().stations);save();
+    },
+    updateRoads(junctions,segments,aliases=net.旧号映射,requested=calibrationRequested){
+      if(requested===calibrationRequested&&P.equal(net.junctions,junctions)&&P.equal(net.segments,segments)&&P.equal(net.旧号映射,aliases))return;
+      calibrationRequested=requested;
+      // 同时支持改号、撤销和恢复原稿。用共同的旧号识别同一对象，避免掉到附近的平行道路。
+      function correspondence(key,rows){
+        const live=new Set(rows.map(r=>r.id)),map=new Map();
+        for(const old of new Set([...Object.keys(net.旧号映射[key]),...Object.keys(aliases[key])])){
+          const from=Object.hasOwn(net.旧号映射[key],old)?net.旧号映射[key][old]:old;
+          const to=Object.hasOwn(aliases[key],old)?aliases[key][old]:old;
+          if(from&&from!==to&&!live.has(from)&&live.has(to))map.set(from,to);
+        }
+        return map;
+      }
+      const roadIds=correspondence('路段',segments),nodeIds=correspondence('路口',junctions);
+      const oldSplits=net.旧号映射.拆分路段||{};
+      const changed=new Set(),before=new Map(net.segments.map(s=>[s.id,s])),after=new Map(segments.map(s=>[s.id,s]));
+      let topologyChanged=before.size!==after.size;
+      for(const a of before.values()){
+        const b=after.get(roadIds.get(a.id)||a.id);
+        if(!b||(nodeIds.get(a.a)||a.a)!==b.a||(nodeIds.get(a.b)||a.b)!==b.b||a.单向!==b.单向){topologyChanged=true;changed.add(a.id);}
+        else if(!P.equal(a.pts,b.pts))changed.add(a.id);
+      }
+      net.旧号映射=P.copy(aliases);net.junctions=P.copy(junctions);net.segments=P.copy(segments);routing=RoadRouting.create(net,false);
+      if(changed.size||roadIds.size||topologyChanged){
+        const vertices=new Set();
+        for(const id of changed)for(const p of before.get(id)?.pts||[])vertices.add(p.map(Math.round).join(','));
+        const affected=new Set();
+        for(const s of stations.values())if(changed.has(s.snap?.road)||roadIds.has(s.snap?.road)){
+          const prev=s.snap,road=after.get(roadIds.get(prev.road)||prev.road);
+          // 切分时在原路的所有子段上比较投影，撤销切分时也找回同一原路。
+          const forward=aliases.拆分路段?.[prev.road],merged=Object.entries(oldSplits).find(([,parts])=>parts.includes(prev.road)&&!road)?.[0];
+          const family=[...new Set([road?.id,...(forward||[]),merged].filter(id=>after.has(id)))];
+          const snap=changed.has(prev.road) ? (family.length?family.map(id=>routing.snapOnRoad(id,s.x,s.y,prev.manualHeading)).filter(Boolean).sort((a,b)=>a.d-b.d)[0]:routing.project(s.x,s.y)) : {...prev,road:road.id};
+          if(baseIds.has(s.id)){if(snap)net.stationSnaps[s.id]=snap;else delete net.stationSnaps[s.id];}
+          else{const pole=project.groups.flatMap(g=>g.poles).find(p=>p.id===s.id);if(pole)pole.snap=snap;}
+          if(changed.has(prev.road))affected.add(s.id);
+        }
+        reviewStops(affected);
+        for(const l of project.lines)for(const d of l.方向)if(d.path?.length && (topologyChanged || d.path.some(p=>vertices.has(p.map(Math.round).join(',')))))d.review=true;
+        indexStations();
+      }
+      frames.get('stations')?.contentWindow.updateRoadLayer?.(sessionNetwork());
+      save();
+      return persistRoads();
+    }
+  };
+  try{
+    stored=localStorage.getItem(draftKey);
+    if(stored){const saved=JSON.parse(stored);if(saved.dataVersion!==net.meta.数据版本||saved.schemaVersion!==1)throw Error('路网草稿版本不匹配');restoring=true;
+      const view=EditingFormat.roads({schemaVersion:1,datasetId:"haita.transport",dataVersion:saved.dataVersion,...saved.roadDraft});window.WorkshopSession.updateRoads(view.junctions,view.segments.map(RoadShape.expand),view.旧号映射,saved.calibrationRequested??calibrationRequested);}
+  }catch(error){toast('本机路网草稿载入失败：'+error.message);}finally{restoring=false;}
+}
+let ll;
+function initMap(){
+  const base=MapGeometry.createMap(L,'map',{tileRoot:net.meta.底图目录,image:PUBLIC?bundle.image:null,tiles:bundle.tiles,rect:bundle.rect,addRegions:addRegionControl});
+  map=base.map;ll=base.toLatLng;
+  overlay=L.layerGroup().addTo(map);
+  map.on('click',e=>{
+    const [x,y]=base.toWorld(e.latlng).map(Math.round);
+    if(tab==='editor'&&mode==='via')addVia(x,y);
+    if(tab==='stations'&&PUBLIC&&['pole','move'].includes(mode))placePole(x,y);
+  });
+}
+function visibleLines(){return project.lines.filter(l=>PUBLIC||visible.has(l.scope)||visible.has('临时')&&l.scope.startsWith('临时/'));}
+function choose(l,d,edit=false){
+  selectedKey=P.lineKey(l);selectedRoute=d?.route||'';seqIndex=-1;mode='';focused=true;
+  if(edit)changeTab('editor',true);else { render();fitMap(); }
+}
+function fitMap(){
+  let points=[];
+  const lines=(tab==='editor'||focused)&&selectedLine() ? [selectedLine()] : visibleLines();
+  if(tab!=='stations')for(const l of lines)for(const d of l.方向){
+    if((tab==='editor'||focused)&&selectedRoute&&l===selectedLine()&&d.route!==selectedRoute)continue;
+    for(const [x,y] of d.path||[])points.push(ll(x,y));
+  }
+  if(!points.length)points=[...stations.values()].filter(s=>showD||s.c!=='D').map(s=>ll(s.x,s.y));
+  if(points.length)map.fitBounds(L.latLngBounds(points),{padding:[32,32],maxZoom:6});
+}
+function tooltip(text){return el('span','',text);}
+function renderMap(){
+  overlay.clearLayers();
+  const design=tab==='editor', browseStations=tab==='stations';
+  const placing=browseStations&&(mode==='pole'||mode==='move');
+  if(design||browseStations)for(const s of net.segments){
+    if(PUBLIC||s.层!=='未开放')L.polyline(s.pts.map(p=>ll(...p)),{color:'#98b0ad',weight:1.5,opacity:.35,interactive:false}).addTo(overlay);
+  }
+  const lines=design ? [selectedLine()].filter(Boolean) : browseStations ? [] : visibleLines();
+  const shown=new Set();
+  for(const l of lines)for(const d of l.方向){
+    const match=l===selectedLine()&&(!selectedRoute||selectedRoute===d.route);
+    if(design&&d!==direction())continue;
+    if(!design&&focused&&!match)continue;
+    if(d.path?.length)L.polyline(d.path.map(p=>ll(...p)),{color:l.线色,weight:match?5:3.5,opacity:.9,bubblingMouseEvents:false,interactive:!design})
+      .bindTooltip(tooltip(l.路号+' '+(d.标签||d.route))).on('click',()=>choose(l,d)).addTo(overlay);
+    for(const id of d.stops)shown.add(id);
+    if(design)for(const p of d.途径点||[])L.circleMarker(ll(p.x,p.y),{radius:4,color:'#f2d453',interactive:false}).addTo(overlay);
+  }
+  const labelled=new Set();
+  for(const s of stations.values()){
+    if(!showD&&s.c==='D')continue;
+    if(!design&&!browseStations&&!shown.has(s.id))continue;
+    const selected=shown.has(s.id)||s.group===selectedGroup;
+    const dot=L.circleMarker(ll(s.x,s.y),{radius:selected?4.8:3.8,color:'#122323',weight:1,fillColor:selected?'#d9f58c':s.c==='D'?'#efb1f5':'#a0cbc5',fillOpacity:.95,bubblingMouseEvents:false,interactive:!placing}).addTo(overlay);
+    if(tab==='overview'){
+      if(showOverviewNames&&!labelled.has(s.group)){
+        dot.bindTooltip(tooltip(s.name),{permanent:true,direction:'right',className:'overview-station-name'});
+        labelled.add(s.group);
+      }
+    }else dot.bindTooltip(tooltip(s.name+' · '+s.id));
+    dot.on('click',()=>{if(design&&mode!=='via')addStop(s.id);else if(browseStations){selectedGroup=s.group;render();}});
+  }
+  const hint=design?(mode==='via'?'点击道路附近放置途径点':direction()?'点击站位加入站序':''):browseStations&&mode?'点击地图放置站台':'';
+  $('map-hint').textContent=hint;$('map-hint').hidden=!hint;
+}
+function changeTab(next,locate=false){
+  if(map&&['overview','editor','stations'].includes(tab)&&!$('workspace').hidden)views.set(tab,[map.getCenter(),map.getZoom()]);
+  if(next!==tab)mode='';
+  tab=next;
+  const native=!PUBLIC&&['roads','operations','stations','boundaries','history'].includes(next);
+  $('import').hidden=$('export').hidden=$('save-status').hidden=next==='history';
+  $('workspace').hidden=native;$('modules').hidden=!native;
+  for(const [key,f] of frames)f.hidden=key!==next;
+  for(const b of $('tabs').children)b.setAttribute('aria-current',b.dataset.tab===next?'page':'false');
+  if(native){
+    if(!frames.has(next)){
+      const f=el('iframe');f.title={roads:'路网维护',stations:'站点管理',operations:'运营资料',boundaries:'区域标定',history:'自制公交变迁历史'}[next];
+      f.src=next==='history'?'自制公交变迁历史.html':'local/'+({roads:'draw',stations:'stations',operations:'operations',boundaries:'boundaries'})[next]+'.html';frames.set(next,f);$('modules').append(f);
+    }
+    requestAnimationFrame(()=>frames.get(next).contentWindow.__map?.invalidateSize());return;
+  }
+  render();requestAnimationFrame(()=>{map.invalidateSize();const view=views.get(next);if(view&&!locate)map.setView(...view);else fitMap();});
+}
+function render(){
+  if($('workspace').hidden)return;
+  const panel=$('panel'),scroll=$('sidebar').scrollTop;panel.replaceChildren();
+  if(tab==='overview')overview(panel);
+  if(tab==='editor')editor(panel);
+  if(tab==='stations')stationPanel(panel);
+  renderMap();$('sidebar').scrollTop=scroll;
+}
+function overview(panel){
+  const lines=visibleLines(),dirs=lines.flatMap(l=>l.方向);
+  panel.append(head('线网总览',button('＋ 新建线路',()=>lineForm(), 'primary')),el('p','muted',lines.length+' 条线路　/　'+dirs.length+' 个方向'));
+  panel.append(box('actions',button('制作汇总图',()=>posterSelection(),'primary'),button('显示全网',()=>{focused=false;render();fitMap();})));
+  panel.append(check('显示站名',showOverviewNames,on=>{showOverviewNames=on;renderMap();}));
+  if(!PUBLIC)panel.append(check('显示 D 类补充站',showD,setShowD));
+  if(!PUBLIC){const scope=box('pair');for(const name of ['公交','班车','临时'])scope.append(check(name,visible.has(name),on=>{if(on)visible.add(name);else visible.delete(name);focused=false;render();}));panel.append(scope);}
+  const search=input(filter,'search');search.placeholder='搜索线路、方向或沿途站名';search.className='filter';panel.append(search);
+  const list=box('');panel.append(list);
+  function drawList(){
+    list.replaceChildren();
+    const matches=lines.filter(l=>(l.路号+' '+l.数字ID+' '+l.方向.map(d=>[d.route,d.标签,...d.stops.map(id=>stations.get(id)?.name)].join(' ')).join(' ')).includes(filter.trim()));
+    if(!matches.length)list.append(el('div','empty',filter?'没有匹配的线路':'当前线网为空。新建线路或导入设计即可开始。'));
+    for(const l of matches){
+      const sw=el('i','swatch');sw.style.background=l.线色;
+      const name=button(l.路号,()=>choose(l,null),'plain');const count=el('small','muted',l.方向.length+' 方向');
+      const card=box('card',box('line-head',sw,name,count,button('管理',()=>lineForm(l),'plain')));
+      for(const d of l.方向){
+        const why=P.problem(l,d,activeIds());
+        const btn=button('',()=>choose(l,d),'dir-row'+(focused&&P.lineKey(l)===selectedKey&&selectedRoute===d.route?' active':''));
+        const desc=el('span','',d.标签||d.route);
+        desc.append(el('small','sub',(stations.get(d.stops[0])?.name||'—')+' → '+(stations.get(d.stops.at(-1))?.name||'—')));
+        const baseline=officialDirections.get(P.lineKey(l)+'/'+d.route);
+        const badge=why?'草稿':d.review?'待核对':PUBLIC?'':!baseline?'新增':baseline!==JSON.stringify([l.路号,l.类型,l.线色,P.cleanDirection(d)])?'已修改':'';
+        btn.title=why||'定位此方向并显示编辑入口';btn.append(desc,el('small',badge?'badge':'count',badge||d.route));
+        card.append(btn);
+        if(focused&&P.lineKey(l)===selectedKey&&selectedRoute===d.route)card.append(button('编辑此方向',()=>choose(l,d,true),'plain'));
+      }
+      list.append(card);
+    }
+  }
+  search.oninput=()=>{filter=search.value;drawList();};drawList();
+  const pending=dirs.filter(d=>d.review);
+  if(pending.length)panel.append(button('检查并重算待核对方向（'+pending.length+'）',()=>batchSolve(lines),'wide'));
+}
+function noticeTerms(required){
+  modalLocked=required;
+  const text=[
+    ['保存与迁移','工坊将线路、站组和未完成的设计保存在当前浏览器。更换网址、设备或浏览器时，请先导出全量备份。'+(location.protocol==='file:'?'单机版和网页版可通过导出、导入交换设计。':'')+'旧测试版设计请先在使用数据 1.5.4 的 3.0-prelease 中核对并导出全量备份。'],
+    ['发布成品须署名','公开发布使用本程序制作的数据、线路图、汇总图及其他成品时，须在发布正文、作品说明或其他清晰可见处声明“本作品使用海塔地图（Haita Map）线路工坊制作。”'],
+    ['合法使用与责任','不得利用本程序制作、传播违法违规、危害国家安全或社会公共利益、违反公序良俗、侵害他人知识产权、名誉、隐私等合法权益的内容。请遵守适用的法律法规、《异环》用户协议、二次创作规则及发布平台规范。'],
+    ['玩家创作与权利归属','本工坊为玩家创作。请勿冒充官方或暗示作品获得官方授权。游戏素材、工具及用户创作部分的权利各归其权利人。用户应确保有权使用所导入的素材，并依法承担因其自定义内容和发布行为引起的侵权责任或争议。']
+  ];
+  const actions=box('actions dialog-actions');
+  if(required){
+    const enter=button('同意并进入工坊',()=>{let saved=true;try{localStorage.setItem(AGREEMENT,JSON.stringify({version:P.agreement,at:new Date().toISOString()}));}catch{saved=false;}modalLocked=false;closeDialog();start().catch(fatal);if(!saved)toast('本次已同意，浏览器未能记录同意状态');},'primary');
+    enter.disabled=true;actions.append(check('我已阅读并同意以上使用说明',false,on=>enter.disabled=!on),enter);
+  }else actions.append(button('关闭',closeDialog));
+  dialog('海塔地图线路工坊使用说明',el('p','muted','协议版本 '+P.agreement),...text.map(([t,s])=>box('split',el('h3','',t),el('p','',s))),actions);
+}
+function fatal(e){
+  $('panel').replaceChildren(el('p','',e.message));
+  if(typeof HaitaPublic!=='undefined')$('panel').append(button('重新载入工坊',()=>location.reload()));
+}
+function trackLocalTabs(){
+  let controller;
+  function connect(){
+    controller=new AbortController();
+    const signal=controller.signal;
+    function hold(){
+      if(signal.aborted)return;
+      return new Promise(done=>{
+        const stream=new EventSource('/workshop-session');
+        signal.addEventListener('abort',()=>{stream.close();done();},{once:true});
+      });
+    }
+    // 同一浏览器的多个页签轮流持有连接，为地图瓦片留出 HTTP 连接。
+    if(navigator.locks)navigator.locks.request('haita-v2-local-session',{signal},hold).catch(()=>{if(!signal.aborted)hold();});
+    else hold();
+  }
+  window.addEventListener('pagehide',()=>controller.abort());
+  window.addEventListener('pageshow',e=>{if(e.persisted)connect();});
+  connect();
+}
+async function loadLocalWorkspace(){
+  if(location.protocol==='file:')throw Error('自用版请运行同目录的「启动自用版.cmd」，打开 http://127.0.0.1:8935/');
+  const response=await fetch('/workspace.json');
+  if(!response.ok)throw Error(await response.text());
+  if(response.headers.get('X-Haita-Session')==='managed')trackLocalTabs();
+  const file=await response.json(),doc=file.transport,view=EditingFormat.views(structuredClone(doc)),reg=view.站点ID,road=view.本项目路网;
+  const reader=HaitaRoutes.routeReader(doc),stationGroups=reg.站台组;
+  const network={...file.reference,...road,stationGroups,stationSnaps:view.站位吸附.吸附,stationOriginals:view.站位原始坐标.站位,
+    stations:stationGroups.flatMap(g=>g.站位.map(p=>({id:p.id,n:g.名称,c:g.类,x:p.x,y:p.y}))),stationRegistryMeta:{兼容:reg.兼容,站位旧号映射:{},站位迁移:[],已撤销站台组:[]}};
+  return {transportBase:doc,network,regions:file.regions,areaVersion:file.regionData.dataVersion,calibration:EditingFormat.calibration(file.regionData,BoundaryModel),lines:file.collections.flatMap(c=>c.lines.map(l=>({...EditingFormat.lineView(l,reader),scope:c.scope})))};
+}
+async function start(){
+  let upgradedCache=false;
+  bundle=typeof HaitaPublic!=='undefined'?await HaitaPublic.load():PUBLIC?window.HAITA_PACKAGE:await loadLocalWorkspace();
+  net={...bundle.network,segments:bundle.network.segments.map(RoadShape.expand)};
+  routing=RoadRouting.create(net,PUBLIC);project={lines:bundle.lines||[],groups:[]};
+  if(PUBLIC){
+    try {
+      storageBase=localStorage.getItem(STORE);
+      if(storageBase){
+        let saved=JSON.parse(storageBase);
+        if(![2,P.format].includes(saved.format)||!Array.isArray(saved.project?.lines)||!Array.isArray(saved.project?.groups))throw Error('无法读取该工作缓存格式，已保留原缓存。');
+        if(typeof HaitaPublic!=='undefined' && saved.数据版本 && saved.数据版本!==net.meta.数据版本){
+          const converted=HaitaPublic.prepareBackup({
+            格式:'海塔地图线路工坊',格式版本:saved.format,工坊版本:saved.工坊版本,数据版本:saved.数据版本,
+            线路:saved.project.lines,站台组:saved.project.groups
+          },net,routing,bundle.transportBase);
+          saved={...saved,数据版本:converted.数据版本,project:{...saved.project,lines:converted.线路,groups:converted.站台组}};
+        }
+        P.checkDrafts(saved.project.lines,saved.project.groups);
+        project=saved.project;
+        const beforeMigration=JSON.stringify(project);
+        P.upgradeCachedGroups(project,StationIds.presetVersions(net.stationGroups),saved.数据版本,net.stationRegistryMeta,net.meta.数据版本);
+        project.lines=project.lines.map(l=>P.currentLine(l,net.meta.数据版本,l.数据版本??saved.数据版本));
+        if(saved.数据版本!==net.meta.数据版本){
+          const lostSnaps=new Set();
+          project.groups=project.groups.map(g=>P.migrateGroup(g,net.旧号映射?.路段,routing,lostSnaps));
+          if(lostSnaps.size)reviewStops(lostSnaps);
+        }
+        upgradedCache=saved.工坊版本!==P.version||saved.format!==P.format||saved.数据版本!==net.meta.数据版本||beforeMigration!==JSON.stringify(project);
+      }
+    }
+    catch(error){unreadableDesign=true;project=P.empty();toast(error.message||'浏览器设计未能读取，请从备份恢复');}
+  }
+  if(!PUBLIC)for(const l of project.lines)for(const d of l.方向)officialDirections.set(P.lineKey(l)+'/'+d.route,JSON.stringify([l.路号,l.类型,l.线色,P.cleanDirection(d)]));
+  indexStations();baseDraw=WorkshopRender.basemap(bundle);
+  addRegionControl=WorkshopRegions.createLayerControl(bundle.regions,!PUBLIC);
+  if(!PUBLIC){
+    installSession();
+    addRegionControl.update(bundle.calibration.regions.map(f=>({...f,outline:f.ring.map(k=>bundle.calibration.nodes[k])})));
+  }
+  initMap();fitMap();
+  const items=[['overview','线网总览'],['editor','线路设计'],['stations','站点管理']];
+  if(!PUBLIC)items.push(['roads','路网维护'],['boundaries','区域标定'],['operations','运营'],['history','公交变迁']);
+  for(const [k,t] of items){const b=button(t,()=>changeTab(k));b.dataset.tab=k;$('tabs').append(b);}
+  if(!PUBLIC)$('export').textContent='导出线路库';
+  $('edition').textContent=PUBLIC
+    ? '本工坊使用海塔地图数据 · 数据版本 '+net.meta.数据版本
+    : '自用版 · 数据版本 '+net.meta.数据版本;
+  $('save-status').textContent=unreadableDesign?'原浏览器设计未能载入，已保留。当前工作请导出备份。':PUBLIC?'设计保存在当前浏览器':'路网草稿自动保存 · 其他编辑限本页';
+  if(upgradedCache)save();
+  $('fit').onclick=fitMap;$('collapse').onclick=()=>{const on=$('workspace').classList.toggle('collapsed');$('collapse').textContent=on?'展开面板':'收起面板';requestAnimationFrame(()=>map.invalidateSize());};
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && !$('dialog').open){mode='';seqIndex=-1;render();}
+    if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='z'&&!$('dialog').open&&!event.target.closest('input,textarea,select')&&!$('workspace').hidden){event.preventDefault();undo();}
+  });
+  $('import').onclick=()=>{$('files').value='';$('files').click();};$('files').onchange=importFiles;$('export').onclick=()=>exportBackup();
+  if(PUBLIC){$('cleanup').hidden=false;$('cleanup').onclick=()=>cleanupDialog();}
+  $('terms').hidden=!PUBLIC;$('terms').onclick=()=>noticeTerms(false);
+  changeTab('overview');
+}
+function boot(){
+  $('workshop-version').textContent=P.version;
+  $('dialog').oncancel=e=>{if(modalLocked)e.preventDefault();};
+  if(PUBLIC){
+    let agreed=false;try{agreed=JSON.parse(localStorage.getItem(AGREEMENT))?.version===P.agreement;}catch{}
+    if(!agreed){noticeTerms(true);return;}
+  }
+  start().catch(fatal);
+}
