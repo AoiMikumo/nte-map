@@ -2,6 +2,16 @@
   Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
+/network*
+  Cache-Control: no-cache
+/editor
+  Cache-Control: no-cache
+/stations*
+  Cache-Control: no-cache
+/roads*
+  Cache-Control: no-cache
+/mikumo-pov.json
+  Cache-Control: no-cache
 /release.json
   Cache-Control: no-cache
 /app/*

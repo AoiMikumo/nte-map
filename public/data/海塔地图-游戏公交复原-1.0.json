@@ -1,0 +1,2796 @@
+{
+  "datasetId": "haita.game-bus",
+  "schemaVersion": 1,
+  "dataVersion": "1.0",
+  "title": "游戏原版公交 · 海塔路网复原",
+  "publisher": "海塔地图",
+  "source": "依据《异环》游戏内线路和停靠站点，在海塔地图自制路网上人工复原。实际行驶细节以游戏为准。",
+  "dependencies": [
+    {
+      "datasetId": "haita.transport",
+      "baseDataVersion": "1.5.8",
+      "required": true
+    }
+  ],
+  "lines": [
+    {
+      "id": "game:1",
+      "slug": "A001",
+      "name": "A001路",
+      "color": "#FF5A3C",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "00101",
+          "label": "外环",
+          "stopIds": [
+            "B14081",
+            "B14022",
+            "B14041",
+            "B14052",
+            "B14081"
+          ],
+          "roads": [
+            {
+              "id": "R14011",
+              "direction": "ba"
+            },
+            {
+              "id": "R14005",
+              "direction": "ba"
+            },
+            {
+              "id": "R14002",
+              "direction": "ba"
+            },
+            {
+              "id": "R14004",
+              "direction": "ba"
+            },
+            {
+              "id": "R14007",
+              "direction": "ba"
+            },
+            {
+              "id": "R14009",
+              "direction": "ab"
+            },
+            {
+              "id": "R14010",
+              "direction": "ba"
+            },
+            {
+              "id": "R14014",
+              "direction": "ab"
+            },
+            {
+              "id": "R14021",
+              "direction": "ab"
+            },
+            {
+              "id": "R14019",
+              "direction": "ab"
+            },
+            {
+              "id": "R14011",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": []
+        },
+        {
+          "id": "00102",
+          "label": "内环",
+          "stopIds": [
+            "B14051",
+            "B14042",
+            "B14021",
+            "B14082",
+            "B14051"
+          ],
+          "roads": [
+            {
+              "id": "R14014",
+              "direction": "ba"
+            },
+            {
+              "id": "R14010",
+              "direction": "ab"
+            },
+            {
+              "id": "R14009",
+              "direction": "ba"
+            },
+            {
+              "id": "R14007",
+              "direction": "ab"
+            },
+            {
+              "id": "R14004",
+              "direction": "ab"
+            },
+            {
+              "id": "R14002",
+              "direction": "ab"
+            },
+            {
+              "id": "R14005",
+              "direction": "ab"
+            },
+            {
+              "id": "R14011",
+              "direction": "ab"
+            },
+            {
+              "id": "R14019",
+              "direction": "ba"
+            },
+            {
+              "id": "R14021",
+              "direction": "ba"
+            },
+            {
+              "id": "R14014",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "id": "game:2",
+      "slug": "A002",
+      "name": "A002路",
+      "color": "#FFB020",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "00201",
+          "label": "外环",
+          "stopIds": [
+            "B14092",
+            "B14051",
+            "B14042",
+            "B14031",
+            "B14062",
+            "B14102",
+            "B14092"
+          ],
+          "roads": [
+            {
+              "id": "R14022",
+              "direction": "ab"
+            },
+            {
+              "id": "R14014",
+              "direction": "ba"
+            },
+            {
+              "id": "R14010",
+              "direction": "ab"
+            },
+            {
+              "id": "R14009",
+              "direction": "ba"
+            },
+            {
+              "id": "R14008",
+              "direction": "ba"
+            },
+            {
+              "id": "R14013",
+              "direction": "ab"
+            },
+            {
+              "id": "R14018",
+              "direction": "ba"
+            },
+            {
+              "id": "R14023",
+              "direction": "ab"
+            },
+            {
+              "id": "R14026",
+              "direction": "ab"
+            },
+            {
+              "id": "R14025",
+              "direction": "ab"
+            },
+            {
+              "id": "R14022",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": []
+        },
+        {
+          "id": "00202",
+          "label": "内环",
+          "stopIds": [
+            "B14101",
+            "B14061",
+            "B14032",
+            "B14041",
+            "B14052",
+            "B14091",
+            "B14101"
+          ],
+          "roads": [
+            {
+              "id": "R14023",
+              "direction": "ba"
+            },
+            {
+              "id": "R14018",
+              "direction": "ab"
+            },
+            {
+              "id": "R14013",
+              "direction": "ba"
+            },
+            {
+              "id": "R14008",
+              "direction": "ab"
+            },
+            {
+              "id": "R14009",
+              "direction": "ab"
+            },
+            {
+              "id": "R14010",
+              "direction": "ba"
+            },
+            {
+              "id": "R14014",
+              "direction": "ab"
+            },
+            {
+              "id": "R14022",
+              "direction": "ba"
+            },
+            {
+              "id": "R14025",
+              "direction": "ba"
+            },
+            {
+              "id": "R14026",
+              "direction": "ba"
+            },
+            {
+              "id": "R14023",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "id": "game:3",
+      "slug": "A003",
+      "name": "A003路",
+      "color": "#FFD93C",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "00301",
+          "label": "外环",
+          "stopIds": [
+            "B14101",
+            "B14061",
+            "B14101"
+          ],
+          "roads": [
+            {
+              "id": "R14023",
+              "direction": "ba"
+            },
+            {
+              "id": "R14018",
+              "direction": "ab"
+            },
+            {
+              "id": "R14013",
+              "direction": "ba"
+            },
+            {
+              "id": "R10032",
+              "direction": "ba"
+            },
+            {
+              "id": "R10034",
+              "direction": "ba"
+            },
+            {
+              "id": "R11001",
+              "direction": "ba"
+            },
+            {
+              "id": "R10036",
+              "direction": "ab"
+            },
+            {
+              "id": "R14026",
+              "direction": "ba"
+            },
+            {
+              "id": "R14023",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R10036",
+              "position": {
+                "offsetCm": 29752
+              },
+              "afterStops": 2
+            }
+          ]
+        },
+        {
+          "id": "00302",
+          "label": "内环",
+          "stopIds": [
+            "B14062",
+            "B14102",
+            "B14062"
+          ],
+          "roads": [
+            {
+              "id": "R14013",
+              "direction": "ab"
+            },
+            {
+              "id": "R14018",
+              "direction": "ba"
+            },
+            {
+              "id": "R14023",
+              "direction": "ab"
+            },
+            {
+              "id": "R14026",
+              "direction": "ab"
+            },
+            {
+              "id": "R10036",
+              "direction": "ba"
+            },
+            {
+              "id": "R11001",
+              "direction": "ab"
+            },
+            {
+              "id": "R10034",
+              "direction": "ab"
+            },
+            {
+              "id": "R10032",
+              "direction": "ab"
+            },
+            {
+              "id": "R14013",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R10036",
+              "position": {
+                "offsetCm": 29676
+              },
+              "afterStops": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "game:4",
+      "slug": "B001",
+      "name": "B001路",
+      "color": "#7ED957",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "00401",
+          "label": "外环",
+          "stopIds": [
+            "B14062",
+            "B14072",
+            "B14042",
+            "B15092",
+            "B15081",
+            "B14062"
+          ],
+          "roads": [
+            {
+              "id": "R14013",
+              "direction": "ab"
+            },
+            {
+              "id": "R14018",
+              "direction": "ba"
+            },
+            {
+              "id": "R14016",
+              "direction": "ab"
+            },
+            {
+              "id": "R14012",
+              "direction": "ab"
+            },
+            {
+              "id": "R14009",
+              "direction": "ba"
+            },
+            {
+              "id": "R10027",
+              "direction": "ba"
+            },
+            {
+              "id": "R15051",
+              "direction": "ba"
+            },
+            {
+              "id": "R15047",
+              "direction": "ba"
+            },
+            {
+              "id": "R15054",
+              "direction": "ba"
+            },
+            {
+              "id": "R15063",
+              "direction": "ba"
+            },
+            {
+              "id": "R15068",
+              "direction": "ab"
+            },
+            {
+              "id": "R10032",
+              "direction": "ab"
+            },
+            {
+              "id": "R14013",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R15051",
+              "position": {
+                "offsetCm": 4260
+              },
+              "afterStops": 4
+            }
+          ]
+        },
+        {
+          "id": "00402",
+          "label": "内环",
+          "stopIds": [
+            "B15082",
+            "B15091",
+            "B14041",
+            "B14071",
+            "B14061",
+            "B15082"
+          ],
+          "roads": [
+            {
+              "id": "R15054",
+              "direction": "ab"
+            },
+            {
+              "id": "R15047",
+              "direction": "ab"
+            },
+            {
+              "id": "R15051",
+              "direction": "ab"
+            },
+            {
+              "id": "R10027",
+              "direction": "ab"
+            },
+            {
+              "id": "R14009",
+              "direction": "ab"
+            },
+            {
+              "id": "R14012",
+              "direction": "ba"
+            },
+            {
+              "id": "R14016",
+              "direction": "ba"
+            },
+            {
+              "id": "R14018",
+              "direction": "ab"
+            },
+            {
+              "id": "R14013",
+              "direction": "ba"
+            },
+            {
+              "id": "R10032",
+              "direction": "ba"
+            },
+            {
+              "id": "R15068",
+              "direction": "ba"
+            },
+            {
+              "id": "R15063",
+              "direction": "ab"
+            },
+            {
+              "id": "R15054",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R15051",
+              "position": {
+                "offsetCm": 4371
+              },
+              "afterStops": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "game:5",
+      "slug": "B003",
+      "name": "B003路",
+      "color": "#2ECC71",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "00501",
+          "label": "外环",
+          "stopIds": [
+            "B15042",
+            "B15071",
+            "B15082",
+            "B15061",
+            "B15051",
+            "B15021",
+            "B15012",
+            "B15031",
+            "B15042"
+          ],
+          "roads": [
+            {
+              "id": "R15027",
+              "direction": "ab"
+            },
+            {
+              "id": "R15035",
+              "direction": "ba"
+            },
+            {
+              "id": "R15042",
+              "direction": "ab"
+            },
+            {
+              "id": "R15052",
+              "direction": "ba"
+            },
+            {
+              "id": "R15054",
+              "direction": "ab"
+            },
+            {
+              "id": "R15047",
+              "direction": "ab"
+            },
+            {
+              "id": "R15044",
+              "direction": "ab"
+            },
+            {
+              "id": "R15039",
+              "direction": "ab"
+            },
+            {
+              "id": "R15037",
+              "direction": "ab"
+            },
+            {
+              "id": "R15029",
+              "direction": "ab"
+            },
+            {
+              "id": "R15028",
+              "direction": "ab"
+            },
+            {
+              "id": "R15022",
+              "direction": "ba"
+            },
+            {
+              "id": "R15015",
+              "direction": "ba"
+            },
+            {
+              "id": "R15010",
+              "direction": "ba"
+            },
+            {
+              "id": "R15009",
+              "direction": "ba"
+            },
+            {
+              "id": "R15008",
+              "direction": "ab"
+            },
+            {
+              "id": "R15011",
+              "direction": "ab"
+            },
+            {
+              "id": "R15017",
+              "direction": "ab"
+            },
+            {
+              "id": "R15020",
+              "direction": "ba"
+            },
+            {
+              "id": "R15024",
+              "direction": "ba"
+            },
+            {
+              "id": "R15027",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R15011",
+              "position": {
+                "offsetCm": 8191
+              },
+              "afterStops": 7
+            }
+          ]
+        },
+        {
+          "id": "00502",
+          "label": "内环",
+          "stopIds": [
+            "B15032",
+            "B15011",
+            "B15022",
+            "B15052",
+            "B15062",
+            "B15081",
+            "B15072",
+            "B15041",
+            "B15032"
+          ],
+          "roads": [
+            {
+              "id": "R15020",
+              "direction": "ab"
+            },
+            {
+              "id": "R15017",
+              "direction": "ba"
+            },
+            {
+              "id": "R15011",
+              "direction": "ba"
+            },
+            {
+              "id": "R15008",
+              "direction": "ba"
+            },
+            {
+              "id": "R15009",
+              "direction": "ab"
+            },
+            {
+              "id": "R15010",
+              "direction": "ab"
+            },
+            {
+              "id": "R15015",
+              "direction": "ab"
+            },
+            {
+              "id": "R15022",
+              "direction": "ab"
+            },
+            {
+              "id": "R15028",
+              "direction": "ba"
+            },
+            {
+              "id": "R15029",
+              "direction": "ba"
+            },
+            {
+              "id": "R15037",
+              "direction": "ba"
+            },
+            {
+              "id": "R15039",
+              "direction": "ba"
+            },
+            {
+              "id": "R15044",
+              "direction": "ba"
+            },
+            {
+              "id": "R15047",
+              "direction": "ba"
+            },
+            {
+              "id": "R15054",
+              "direction": "ba"
+            },
+            {
+              "id": "R15052",
+              "direction": "ab"
+            },
+            {
+              "id": "R15042",
+              "direction": "ba"
+            },
+            {
+              "id": "R15035",
+              "direction": "ab"
+            },
+            {
+              "id": "R15027",
+              "direction": "ba"
+            },
+            {
+              "id": "R15024",
+              "direction": "ab"
+            },
+            {
+              "id": "R15020",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R15011",
+              "position": {
+                "offsetCm": 6482
+              },
+              "afterStops": 1
+            },
+            {
+              "roadId": "R15010",
+              "position": {
+                "offsetCm": 15316
+              },
+              "afterStops": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "game:6",
+      "slug": "B002",
+      "name": "B002路",
+      "color": "#00C2A8",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "00601",
+          "label": "外环",
+          "stopIds": [
+            "B15091",
+            "B14012",
+            "B15052",
+            "B15062",
+            "B15091"
+          ],
+          "roads": [
+            {
+              "id": "R10027",
+              "direction": "ab"
+            },
+            {
+              "id": "R14007",
+              "direction": "ab"
+            },
+            {
+              "id": "R14004",
+              "direction": "ab"
+            },
+            {
+              "id": "R10023",
+              "direction": "ba"
+            },
+            {
+              "id": "R15028",
+              "direction": "ba"
+            },
+            {
+              "id": "R15029",
+              "direction": "ba"
+            },
+            {
+              "id": "R15037",
+              "direction": "ba"
+            },
+            {
+              "id": "R15039",
+              "direction": "ba"
+            },
+            {
+              "id": "R15044",
+              "direction": "ba"
+            },
+            {
+              "id": "R15051",
+              "direction": "ab"
+            },
+            {
+              "id": "R10027",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": []
+        },
+        {
+          "id": "00602",
+          "label": "内环",
+          "stopIds": [
+            "B15061",
+            "B15051",
+            "B14011",
+            "B15092",
+            "B15061"
+          ],
+          "roads": [
+            {
+              "id": "R15039",
+              "direction": "ab"
+            },
+            {
+              "id": "R15037",
+              "direction": "ab"
+            },
+            {
+              "id": "R15029",
+              "direction": "ab"
+            },
+            {
+              "id": "R15028",
+              "direction": "ab"
+            },
+            {
+              "id": "R10023",
+              "direction": "ab"
+            },
+            {
+              "id": "R14004",
+              "direction": "ba"
+            },
+            {
+              "id": "R14007",
+              "direction": "ba"
+            },
+            {
+              "id": "R10027",
+              "direction": "ba"
+            },
+            {
+              "id": "R15051",
+              "direction": "ba"
+            },
+            {
+              "id": "R15044",
+              "direction": "ab"
+            },
+            {
+              "id": "R15039",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "id": "game:7",
+      "slug": "D001",
+      "name": "D001路",
+      "color": "#33C7FF",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "00701",
+          "label": "外环",
+          "stopIds": [
+            "B15022",
+            "B14011",
+            "B12111",
+            "B12051",
+            "B15022"
+          ],
+          "roads": [
+            {
+              "id": "R15022",
+              "direction": "ab"
+            },
+            {
+              "id": "R10023",
+              "direction": "ab"
+            },
+            {
+              "id": "R14002",
+              "direction": "ab"
+            },
+            {
+              "id": "R10024",
+              "direction": "ab"
+            },
+            {
+              "id": "R12078",
+              "direction": "ab"
+            },
+            {
+              "id": "R12067",
+              "direction": "ba"
+            },
+            {
+              "id": "R12056",
+              "direction": "ba"
+            },
+            {
+              "id": "R12043",
+              "direction": "ab"
+            },
+            {
+              "id": "R12037",
+              "direction": "ab"
+            },
+            {
+              "id": "R12036",
+              "direction": "ba"
+            },
+            {
+              "id": "R10020",
+              "direction": "ba"
+            },
+            {
+              "id": "R15015",
+              "direction": "ab"
+            },
+            {
+              "id": "R15022",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": []
+        },
+        {
+          "id": "00702",
+          "label": "内环",
+          "stopIds": [
+            "B12052",
+            "B12112",
+            "B14012",
+            "B15021",
+            "B12052"
+          ],
+          "roads": [
+            {
+              "id": "R12036",
+              "direction": "ab"
+            },
+            {
+              "id": "R12037",
+              "direction": "ba"
+            },
+            {
+              "id": "R12043",
+              "direction": "ba"
+            },
+            {
+              "id": "R12056",
+              "direction": "ab"
+            },
+            {
+              "id": "R12067",
+              "direction": "ab"
+            },
+            {
+              "id": "R12078",
+              "direction": "ba"
+            },
+            {
+              "id": "R10024",
+              "direction": "ba"
+            },
+            {
+              "id": "R14002",
+              "direction": "ba"
+            },
+            {
+              "id": "R10023",
+              "direction": "ba"
+            },
+            {
+              "id": "R15022",
+              "direction": "ba"
+            },
+            {
+              "id": "R15015",
+              "direction": "ba"
+            },
+            {
+              "id": "R10020",
+              "direction": "ab"
+            },
+            {
+              "id": "R12036",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "id": "game:8",
+      "slug": "C001",
+      "name": "C001路",
+      "color": "#3D8BFF",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "00801",
+          "label": "外环",
+          "stopIds": [
+            "B12052",
+            "B12041",
+            "B13092",
+            "B13101",
+            "B13112",
+            "B13121",
+            "B12052"
+          ],
+          "roads": [
+            {
+              "id": "R12036",
+              "direction": "ab"
+            },
+            {
+              "id": "R12037",
+              "direction": "ba"
+            },
+            {
+              "id": "R12034",
+              "direction": "ba"
+            },
+            {
+              "id": "R12029",
+              "direction": "ab"
+            },
+            {
+              "id": "R12026",
+              "direction": "ba"
+            },
+            {
+              "id": "R12012",
+              "direction": "ba"
+            },
+            {
+              "id": "R10006",
+              "direction": "ab"
+            },
+            {
+              "id": "R13056",
+              "direction": "ab"
+            },
+            {
+              "id": "R13057",
+              "direction": "ba"
+            },
+            {
+              "id": "R13058",
+              "direction": "ba"
+            },
+            {
+              "id": "R13059",
+              "direction": "ba"
+            },
+            {
+              "id": "R13060",
+              "direction": "ba"
+            },
+            {
+              "id": "R13061",
+              "direction": "ba"
+            },
+            {
+              "id": "R13062",
+              "direction": "ba"
+            },
+            {
+              "id": "R13063",
+              "direction": "ba"
+            },
+            {
+              "id": "R13064",
+              "direction": "ab"
+            },
+            {
+              "id": "R10039",
+              "direction": "ab"
+            },
+            {
+              "id": "R15005",
+              "direction": "ab"
+            },
+            {
+              "id": "R15010",
+              "direction": "ab"
+            },
+            {
+              "id": "R10020",
+              "direction": "ab"
+            },
+            {
+              "id": "R12036",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R12012",
+              "position": {
+                "offsetCm": 8782
+              },
+              "afterStops": 2
+            },
+            {
+              "roadId": "R15010",
+              "position": {
+                "offsetCm": 6345
+              },
+              "afterStops": 6
+            }
+          ]
+        },
+        {
+          "id": "00802",
+          "label": "内环",
+          "stopIds": [
+            "B13122",
+            "B13111",
+            "B13102",
+            "B13091",
+            "B12031",
+            "B12051",
+            "B13122"
+          ],
+          "roads": [
+            {
+              "id": "R10039",
+              "direction": "ba"
+            },
+            {
+              "id": "R13064",
+              "direction": "ba"
+            },
+            {
+              "id": "R13063",
+              "direction": "ab"
+            },
+            {
+              "id": "R13062",
+              "direction": "ab"
+            },
+            {
+              "id": "R13061",
+              "direction": "ab"
+            },
+            {
+              "id": "R13060",
+              "direction": "ab"
+            },
+            {
+              "id": "R13059",
+              "direction": "ab"
+            },
+            {
+              "id": "R13058",
+              "direction": "ab"
+            },
+            {
+              "id": "R13057",
+              "direction": "ab"
+            },
+            {
+              "id": "R13056",
+              "direction": "ba"
+            },
+            {
+              "id": "R10006",
+              "direction": "ba"
+            },
+            {
+              "id": "R12012",
+              "direction": "ab"
+            },
+            {
+              "id": "R12026",
+              "direction": "ab"
+            },
+            {
+              "id": "R12029",
+              "direction": "ba"
+            },
+            {
+              "id": "R12034",
+              "direction": "ab"
+            },
+            {
+              "id": "R12037",
+              "direction": "ab"
+            },
+            {
+              "id": "R12036",
+              "direction": "ba"
+            },
+            {
+              "id": "R10020",
+              "direction": "ba"
+            },
+            {
+              "id": "R15010",
+              "direction": "ba"
+            },
+            {
+              "id": "R15005",
+              "direction": "ba"
+            },
+            {
+              "id": "R10039",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R15010",
+              "position": {
+                "offsetCm": 6192
+              },
+              "afterStops": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "game:9",
+      "slug": "C002",
+      "name": "C002路",
+      "color": "#7A6CFF",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "00901",
+          "label": "外环",
+          "stopIds": [
+            "B13092",
+            "B13101",
+            "B13112",
+            "B13121",
+            "B12021",
+            "B12011",
+            "B12241",
+            "B13072",
+            "B13042",
+            "B13092"
+          ],
+          "roads": [
+            {
+              "id": "R13057",
+              "direction": "ba"
+            },
+            {
+              "id": "R13058",
+              "direction": "ba"
+            },
+            {
+              "id": "R13059",
+              "direction": "ba"
+            },
+            {
+              "id": "R13060",
+              "direction": "ba"
+            },
+            {
+              "id": "R13061",
+              "direction": "ba"
+            },
+            {
+              "id": "R13062",
+              "direction": "ba"
+            },
+            {
+              "id": "R13063",
+              "direction": "ba"
+            },
+            {
+              "id": "R13064",
+              "direction": "ab"
+            },
+            {
+              "id": "R10039",
+              "direction": "ab"
+            },
+            {
+              "id": "R15002",
+              "direction": "ba"
+            },
+            {
+              "id": "R10017",
+              "direction": "ba"
+            },
+            {
+              "id": "R12008",
+              "direction": "ab"
+            },
+            {
+              "id": "R12006",
+              "direction": "ab"
+            },
+            {
+              "id": "R12005",
+              "direction": "ab"
+            },
+            {
+              "id": "R12003",
+              "direction": "ba"
+            },
+            {
+              "id": "R12001",
+              "direction": "ab"
+            },
+            {
+              "id": "R10005",
+              "direction": "ab"
+            },
+            {
+              "id": "R13042",
+              "direction": "ba"
+            },
+            {
+              "id": "R13029",
+              "direction": "ab"
+            },
+            {
+              "id": "R13043",
+              "direction": "ba"
+            },
+            {
+              "id": "R13056",
+              "direction": "ab"
+            },
+            {
+              "id": "R13057",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": []
+        },
+        {
+          "id": "00902",
+          "label": "内环",
+          "stopIds": [
+            "B13041",
+            "B13071",
+            "B12242",
+            "B12012",
+            "B12022",
+            "B13122",
+            "B13111",
+            "B13102",
+            "B13091",
+            "B13041"
+          ],
+          "roads": [
+            {
+              "id": "R13029",
+              "direction": "ba"
+            },
+            {
+              "id": "R13042",
+              "direction": "ab"
+            },
+            {
+              "id": "R10005",
+              "direction": "ba"
+            },
+            {
+              "id": "R12001",
+              "direction": "ba"
+            },
+            {
+              "id": "R12003",
+              "direction": "ab"
+            },
+            {
+              "id": "R12005",
+              "direction": "ba"
+            },
+            {
+              "id": "R12006",
+              "direction": "ba"
+            },
+            {
+              "id": "R12008",
+              "direction": "ba"
+            },
+            {
+              "id": "R10017",
+              "direction": "ab"
+            },
+            {
+              "id": "R15002",
+              "direction": "ab"
+            },
+            {
+              "id": "R10039",
+              "direction": "ba"
+            },
+            {
+              "id": "R13064",
+              "direction": "ba"
+            },
+            {
+              "id": "R13063",
+              "direction": "ab"
+            },
+            {
+              "id": "R13062",
+              "direction": "ab"
+            },
+            {
+              "id": "R13061",
+              "direction": "ab"
+            },
+            {
+              "id": "R13060",
+              "direction": "ab"
+            },
+            {
+              "id": "R13059",
+              "direction": "ab"
+            },
+            {
+              "id": "R13058",
+              "direction": "ab"
+            },
+            {
+              "id": "R13057",
+              "direction": "ab"
+            },
+            {
+              "id": "R13056",
+              "direction": "ba"
+            },
+            {
+              "id": "R13043",
+              "direction": "ab"
+            },
+            {
+              "id": "R13029",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "id": "game:10",
+      "slug": "D002",
+      "name": "D002路",
+      "color": "#B15CFF",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "01001",
+          "label": "内环",
+          "stopIds": [
+            "B13072",
+            "B13081",
+            "B12091",
+            "B12132",
+            "B12111",
+            "B12011",
+            "B12241",
+            "B13072"
+          ],
+          "roads": [
+            {
+              "id": "R13042",
+              "direction": "ba"
+            },
+            {
+              "id": "R13031",
+              "direction": "ab"
+            },
+            {
+              "id": "R13036",
+              "direction": "ab"
+            },
+            {
+              "id": "R13052",
+              "direction": "ab"
+            },
+            {
+              "id": "R10013",
+              "direction": "ab"
+            },
+            {
+              "id": "R12021",
+              "direction": "ba"
+            },
+            {
+              "id": "R12035",
+              "direction": "ba"
+            },
+            {
+              "id": "R12041",
+              "direction": "ba"
+            },
+            {
+              "id": "R12044",
+              "direction": "ab"
+            },
+            {
+              "id": "R12050",
+              "direction": "ab"
+            },
+            {
+              "id": "R12059",
+              "direction": "ab"
+            },
+            {
+              "id": "R12069",
+              "direction": "ba"
+            },
+            {
+              "id": "R12067",
+              "direction": "ba"
+            },
+            {
+              "id": "R12056",
+              "direction": "ba"
+            },
+            {
+              "id": "R12043",
+              "direction": "ab"
+            },
+            {
+              "id": "R12023",
+              "direction": "ba"
+            },
+            {
+              "id": "R12006",
+              "direction": "ab"
+            },
+            {
+              "id": "R12005",
+              "direction": "ab"
+            },
+            {
+              "id": "R12003",
+              "direction": "ba"
+            },
+            {
+              "id": "R12001",
+              "direction": "ab"
+            },
+            {
+              "id": "R10005",
+              "direction": "ab"
+            },
+            {
+              "id": "R13042",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R12067",
+              "position": {
+                "offsetCm": 4915
+              },
+              "afterStops": 4
+            }
+          ]
+        },
+        {
+          "id": "01002",
+          "label": "外环",
+          "stopIds": [
+            "B12242",
+            "B12012",
+            "B12112",
+            "B12131",
+            "B12092",
+            "B13082",
+            "B13071",
+            "B12242"
+          ],
+          "roads": [
+            {
+              "id": "R12001",
+              "direction": "ba"
+            },
+            {
+              "id": "R12003",
+              "direction": "ab"
+            },
+            {
+              "id": "R12005",
+              "direction": "ba"
+            },
+            {
+              "id": "R12006",
+              "direction": "ba"
+            },
+            {
+              "id": "R12023",
+              "direction": "ab"
+            },
+            {
+              "id": "R12043",
+              "direction": "ba"
+            },
+            {
+              "id": "R12056",
+              "direction": "ab"
+            },
+            {
+              "id": "R12067",
+              "direction": "ab"
+            },
+            {
+              "id": "R12069",
+              "direction": "ab"
+            },
+            {
+              "id": "R12059",
+              "direction": "ba"
+            },
+            {
+              "id": "R12050",
+              "direction": "ba"
+            },
+            {
+              "id": "R12044",
+              "direction": "ba"
+            },
+            {
+              "id": "R12041",
+              "direction": "ab"
+            },
+            {
+              "id": "R12035",
+              "direction": "ab"
+            },
+            {
+              "id": "R12021",
+              "direction": "ab"
+            },
+            {
+              "id": "R10013",
+              "direction": "ba"
+            },
+            {
+              "id": "R13052",
+              "direction": "ba"
+            },
+            {
+              "id": "R13036",
+              "direction": "ba"
+            },
+            {
+              "id": "R13031",
+              "direction": "ba"
+            },
+            {
+              "id": "R13042",
+              "direction": "ab"
+            },
+            {
+              "id": "R10005",
+              "direction": "ba"
+            },
+            {
+              "id": "R12001",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R12006",
+              "position": {
+                "offsetCm": 4538
+              },
+              "afterStops": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "game:11",
+      "slug": "D004",
+      "name": "D004路",
+      "color": "#FF4FD8",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "01101",
+          "label": "外环",
+          "stopIds": [
+            "B12012",
+            "B12112",
+            "B12181",
+            "B12212",
+            "B12152",
+            "B12081",
+            "B12012"
+          ],
+          "roads": [
+            {
+              "id": "R12005",
+              "direction": "ba"
+            },
+            {
+              "id": "R12006",
+              "direction": "ba"
+            },
+            {
+              "id": "R12023",
+              "direction": "ab"
+            },
+            {
+              "id": "R12043",
+              "direction": "ba"
+            },
+            {
+              "id": "R12056",
+              "direction": "ab"
+            },
+            {
+              "id": "R12067",
+              "direction": "ab"
+            },
+            {
+              "id": "R12083",
+              "direction": "ab"
+            },
+            {
+              "id": "R12094",
+              "direction": "ab"
+            },
+            {
+              "id": "R12095",
+              "direction": "ab"
+            },
+            {
+              "id": "R12093",
+              "direction": "ab"
+            },
+            {
+              "id": "R12085",
+              "direction": "ba"
+            },
+            {
+              "id": "R12062",
+              "direction": "ba"
+            },
+            {
+              "id": "R12046",
+              "direction": "ba"
+            },
+            {
+              "id": "R12031",
+              "direction": "ab"
+            },
+            {
+              "id": "R12017",
+              "direction": "ab"
+            },
+            {
+              "id": "R12005",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R12006",
+              "position": {
+                "offsetCm": 5222
+              },
+              "afterStops": 1
+            }
+          ]
+        },
+        {
+          "id": "01102",
+          "label": "内环",
+          "stopIds": [
+            "B12082",
+            "B12151",
+            "B12211",
+            "B12182",
+            "B12111",
+            "B12011",
+            "B12082"
+          ],
+          "roads": [
+            {
+              "id": "R12046",
+              "direction": "ab"
+            },
+            {
+              "id": "R12062",
+              "direction": "ab"
+            },
+            {
+              "id": "R12085",
+              "direction": "ab"
+            },
+            {
+              "id": "R12093",
+              "direction": "ba"
+            },
+            {
+              "id": "R12095",
+              "direction": "ba"
+            },
+            {
+              "id": "R12094",
+              "direction": "ba"
+            },
+            {
+              "id": "R12083",
+              "direction": "ba"
+            },
+            {
+              "id": "R12067",
+              "direction": "ba"
+            },
+            {
+              "id": "R12056",
+              "direction": "ba"
+            },
+            {
+              "id": "R12043",
+              "direction": "ab"
+            },
+            {
+              "id": "R12023",
+              "direction": "ba"
+            },
+            {
+              "id": "R12006",
+              "direction": "ab"
+            },
+            {
+              "id": "R12005",
+              "direction": "ab"
+            },
+            {
+              "id": "R12017",
+              "direction": "ba"
+            },
+            {
+              "id": "R12031",
+              "direction": "ba"
+            },
+            {
+              "id": "R12046",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "id": "game:12",
+      "slug": "D005",
+      "name": "D005路",
+      "color": "#FF5C8A",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "01201",
+          "label": "外环",
+          "stopIds": [
+            "B12082",
+            "B12151",
+            "B12191",
+            "B12162",
+            "B12242",
+            "B12082"
+          ],
+          "roads": [
+            {
+              "id": "R12046",
+              "direction": "ab"
+            },
+            {
+              "id": "R12062",
+              "direction": "ab"
+            },
+            {
+              "id": "R12085",
+              "direction": "ab"
+            },
+            {
+              "id": "R12090",
+              "direction": "ab"
+            },
+            {
+              "id": "R12089",
+              "direction": "ba"
+            },
+            {
+              "id": "R12087",
+              "direction": "ab"
+            },
+            {
+              "id": "R12076",
+              "direction": "ab"
+            },
+            {
+              "id": "R12061",
+              "direction": "ba"
+            },
+            {
+              "id": "R12052",
+              "direction": "ba"
+            },
+            {
+              "id": "R12045",
+              "direction": "ba"
+            },
+            {
+              "id": "R12039",
+              "direction": "ba"
+            },
+            {
+              "id": "R12027",
+              "direction": "ab"
+            },
+            {
+              "id": "R12010",
+              "direction": "ba"
+            },
+            {
+              "id": "R12001",
+              "direction": "ba"
+            },
+            {
+              "id": "R12003",
+              "direction": "ab"
+            },
+            {
+              "id": "R12017",
+              "direction": "ba"
+            },
+            {
+              "id": "R12031",
+              "direction": "ba"
+            },
+            {
+              "id": "R12046",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R12017",
+              "position": {
+                "offsetCm": 6714
+              },
+              "afterStops": 5
+            }
+          ]
+        },
+        {
+          "id": "01202",
+          "label": "内环",
+          "stopIds": [
+            "B12241",
+            "B12161",
+            "B12192",
+            "B12152",
+            "B12081",
+            "B12241"
+          ],
+          "roads": [
+            {
+              "id": "R12001",
+              "direction": "ab"
+            },
+            {
+              "id": "R12010",
+              "direction": "ab"
+            },
+            {
+              "id": "R12027",
+              "direction": "ba"
+            },
+            {
+              "id": "R12039",
+              "direction": "ab"
+            },
+            {
+              "id": "R12045",
+              "direction": "ab"
+            },
+            {
+              "id": "R12052",
+              "direction": "ab"
+            },
+            {
+              "id": "R12061",
+              "direction": "ab"
+            },
+            {
+              "id": "R12076",
+              "direction": "ba"
+            },
+            {
+              "id": "R12087",
+              "direction": "ba"
+            },
+            {
+              "id": "R12089",
+              "direction": "ab"
+            },
+            {
+              "id": "R12090",
+              "direction": "ba"
+            },
+            {
+              "id": "R12085",
+              "direction": "ba"
+            },
+            {
+              "id": "R12062",
+              "direction": "ba"
+            },
+            {
+              "id": "R12046",
+              "direction": "ba"
+            },
+            {
+              "id": "R12031",
+              "direction": "ab"
+            },
+            {
+              "id": "R12017",
+              "direction": "ab"
+            },
+            {
+              "id": "R12003",
+              "direction": "ba"
+            },
+            {
+              "id": "R12001",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R12087",
+              "position": {
+                "offsetCm": 9493
+              },
+              "afterStops": 2
+            },
+            {
+              "roadId": "R12017",
+              "position": {
+                "offsetCm": 7148
+              },
+              "afterStops": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "game:13",
+      "slug": "D003",
+      "name": "D003路",
+      "color": "#FF7F50",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "01301",
+          "label": "外环",
+          "stopIds": [
+            "B12212",
+            "B12191",
+            "B12162",
+            "B12091",
+            "B12132",
+            "B12181",
+            "B12212"
+          ],
+          "roads": [
+            {
+              "id": "R12093",
+              "direction": "ab"
+            },
+            {
+              "id": "R12090",
+              "direction": "ab"
+            },
+            {
+              "id": "R12089",
+              "direction": "ba"
+            },
+            {
+              "id": "R12087",
+              "direction": "ab"
+            },
+            {
+              "id": "R12076",
+              "direction": "ab"
+            },
+            {
+              "id": "R12061",
+              "direction": "ba"
+            },
+            {
+              "id": "R12052",
+              "direction": "ba"
+            },
+            {
+              "id": "R12045",
+              "direction": "ba"
+            },
+            {
+              "id": "R12044",
+              "direction": "ab"
+            },
+            {
+              "id": "R12050",
+              "direction": "ab"
+            },
+            {
+              "id": "R12059",
+              "direction": "ab"
+            },
+            {
+              "id": "R12069",
+              "direction": "ba"
+            },
+            {
+              "id": "R12083",
+              "direction": "ab"
+            },
+            {
+              "id": "R12094",
+              "direction": "ab"
+            },
+            {
+              "id": "R12095",
+              "direction": "ab"
+            },
+            {
+              "id": "R12093",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": []
+        },
+        {
+          "id": "01302",
+          "label": "内环",
+          "stopIds": [
+            "B12182",
+            "B12131",
+            "B12092",
+            "B12161",
+            "B12192",
+            "B12211",
+            "B12182"
+          ],
+          "roads": [
+            {
+              "id": "R12083",
+              "direction": "ba"
+            },
+            {
+              "id": "R12069",
+              "direction": "ab"
+            },
+            {
+              "id": "R12059",
+              "direction": "ba"
+            },
+            {
+              "id": "R12050",
+              "direction": "ba"
+            },
+            {
+              "id": "R12044",
+              "direction": "ba"
+            },
+            {
+              "id": "R12045",
+              "direction": "ab"
+            },
+            {
+              "id": "R12052",
+              "direction": "ab"
+            },
+            {
+              "id": "R12061",
+              "direction": "ab"
+            },
+            {
+              "id": "R12076",
+              "direction": "ba"
+            },
+            {
+              "id": "R12087",
+              "direction": "ba"
+            },
+            {
+              "id": "R12089",
+              "direction": "ab"
+            },
+            {
+              "id": "R12090",
+              "direction": "ba"
+            },
+            {
+              "id": "R12093",
+              "direction": "ba"
+            },
+            {
+              "id": "R12095",
+              "direction": "ba"
+            },
+            {
+              "id": "R12094",
+              "direction": "ba"
+            },
+            {
+              "id": "R12083",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": [
+            {
+              "roadId": "R12076",
+              "position": {
+                "offsetCm": 5569
+              },
+              "afterStops": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "game:14",
+      "slug": "D006",
+      "name": "D006路",
+      "color": "#A3CB38",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "01401",
+          "label": "外环",
+          "stopIds": [
+            "B12031",
+            "B12101",
+            "B12171",
+            "B12212",
+            "B12191",
+            "B12142",
+            "B12062",
+            "B12031"
+          ],
+          "roads": [
+            {
+              "id": "R12026",
+              "direction": "ab"
+            },
+            {
+              "id": "R12029",
+              "direction": "ba"
+            },
+            {
+              "id": "R12040",
+              "direction": "ba"
+            },
+            {
+              "id": "R12055",
+              "direction": "ba"
+            },
+            {
+              "id": "R12071",
+              "direction": "ab"
+            },
+            {
+              "id": "R12088",
+              "direction": "ba"
+            },
+            {
+              "id": "R12093",
+              "direction": "ab"
+            },
+            {
+              "id": "R12090",
+              "direction": "ab"
+            },
+            {
+              "id": "R12089",
+              "direction": "ba"
+            },
+            {
+              "id": "R12079",
+              "direction": "ba"
+            },
+            {
+              "id": "R12065",
+              "direction": "ba"
+            },
+            {
+              "id": "R12053",
+              "direction": "ba"
+            },
+            {
+              "id": "R12042",
+              "direction": "ba"
+            },
+            {
+              "id": "R12028",
+              "direction": "ab"
+            },
+            {
+              "id": "R12026",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": []
+        },
+        {
+          "id": "01402",
+          "label": "内环",
+          "stopIds": [
+            "B12061",
+            "B12141",
+            "B12192",
+            "B12211",
+            "B12172",
+            "B12102",
+            "B12041",
+            "B12061"
+          ],
+          "roads": [
+            {
+              "id": "R12028",
+              "direction": "ba"
+            },
+            {
+              "id": "R12042",
+              "direction": "ab"
+            },
+            {
+              "id": "R12053",
+              "direction": "ab"
+            },
+            {
+              "id": "R12065",
+              "direction": "ab"
+            },
+            {
+              "id": "R12079",
+              "direction": "ab"
+            },
+            {
+              "id": "R12089",
+              "direction": "ab"
+            },
+            {
+              "id": "R12090",
+              "direction": "ba"
+            },
+            {
+              "id": "R12093",
+              "direction": "ba"
+            },
+            {
+              "id": "R12088",
+              "direction": "ab"
+            },
+            {
+              "id": "R12071",
+              "direction": "ba"
+            },
+            {
+              "id": "R12055",
+              "direction": "ab"
+            },
+            {
+              "id": "R12040",
+              "direction": "ab"
+            },
+            {
+              "id": "R12029",
+              "direction": "ab"
+            },
+            {
+              "id": "R12026",
+              "direction": "ba"
+            },
+            {
+              "id": "R12028",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "id": "game:15",
+      "slug": "D007",
+      "name": "D007路",
+      "color": "#12CBC4",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "01501",
+          "label": "外环",
+          "stopIds": [
+            "B12232",
+            "B12202",
+            "B12072",
+            "B13082",
+            "B13042",
+            "B13051",
+            "B13061",
+            "B12121",
+            "B12221",
+            "B12232"
+          ],
+          "roads": [
+            {
+              "id": "R12107",
+              "direction": "ba"
+            },
+            {
+              "id": "R12104",
+              "direction": "ab"
+            },
+            {
+              "id": "R12103",
+              "direction": "ab"
+            },
+            {
+              "id": "R12099",
+              "direction": "ba"
+            },
+            {
+              "id": "R12075",
+              "direction": "ab"
+            },
+            {
+              "id": "R12021",
+              "direction": "ab"
+            },
+            {
+              "id": "R10013",
+              "direction": "ba"
+            },
+            {
+              "id": "R13052",
+              "direction": "ba"
+            },
+            {
+              "id": "R13036",
+              "direction": "ba"
+            },
+            {
+              "id": "R13031",
+              "direction": "ba"
+            },
+            {
+              "id": "R13029",
+              "direction": "ab"
+            },
+            {
+              "id": "R13030",
+              "direction": "ba"
+            },
+            {
+              "id": "R13032",
+              "direction": "ab"
+            },
+            {
+              "id": "R13033",
+              "direction": "ba"
+            },
+            {
+              "id": "R13034",
+              "direction": "ab"
+            },
+            {
+              "id": "R13038",
+              "direction": "ab"
+            },
+            {
+              "id": "R13054",
+              "direction": "ab"
+            },
+            {
+              "id": "R10018",
+              "direction": "ab"
+            },
+            {
+              "id": "R12051",
+              "direction": "ba"
+            },
+            {
+              "id": "R12082",
+              "direction": "ab"
+            },
+            {
+              "id": "R12096",
+              "direction": "ab"
+            },
+            {
+              "id": "R12106",
+              "direction": "ab"
+            },
+            {
+              "id": "R12107",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": []
+        },
+        {
+          "id": "01502",
+          "label": "内环",
+          "stopIds": [
+            "B12222",
+            "B12122",
+            "B13062",
+            "B13052",
+            "B13041",
+            "B13081",
+            "B12071",
+            "B12201",
+            "B12231",
+            "B12222"
+          ],
+          "roads": [
+            {
+              "id": "R12106",
+              "direction": "ba"
+            },
+            {
+              "id": "R12096",
+              "direction": "ba"
+            },
+            {
+              "id": "R12082",
+              "direction": "ba"
+            },
+            {
+              "id": "R12051",
+              "direction": "ab"
+            },
+            {
+              "id": "R10018",
+              "direction": "ba"
+            },
+            {
+              "id": "R13054",
+              "direction": "ba"
+            },
+            {
+              "id": "R13038",
+              "direction": "ba"
+            },
+            {
+              "id": "R13034",
+              "direction": "ba"
+            },
+            {
+              "id": "R13033",
+              "direction": "ab"
+            },
+            {
+              "id": "R13032",
+              "direction": "ba"
+            },
+            {
+              "id": "R13030",
+              "direction": "ab"
+            },
+            {
+              "id": "R13029",
+              "direction": "ba"
+            },
+            {
+              "id": "R13031",
+              "direction": "ab"
+            },
+            {
+              "id": "R13036",
+              "direction": "ab"
+            },
+            {
+              "id": "R13052",
+              "direction": "ab"
+            },
+            {
+              "id": "R10013",
+              "direction": "ab"
+            },
+            {
+              "id": "R12021",
+              "direction": "ba"
+            },
+            {
+              "id": "R12075",
+              "direction": "ba"
+            },
+            {
+              "id": "R12099",
+              "direction": "ab"
+            },
+            {
+              "id": "R12103",
+              "direction": "ba"
+            },
+            {
+              "id": "R12104",
+              "direction": "ba"
+            },
+            {
+              "id": "R12107",
+              "direction": "ab"
+            },
+            {
+              "id": "R12106",
+              "direction": "ba"
+            }
+          ],
+          "waypoints": []
+        }
+      ]
+    },
+    {
+      "id": "game:16",
+      "slug": "shuilinghu",
+      "name": "水菱湖线",
+      "color": "#C56CF0",
+      "type": "环线",
+      "alignmentVersion": "1.0",
+      "directions": [
+        {
+          "id": "01601",
+          "label": "外环",
+          "stopIds": [
+            "B13021",
+            "B13032",
+            "B13011",
+            "B13021"
+          ],
+          "roads": [
+            {
+              "id": "R13022",
+              "direction": "ab"
+            },
+            {
+              "id": "R13024",
+              "direction": "ab"
+            },
+            {
+              "id": "R13012",
+              "direction": "ba"
+            },
+            {
+              "id": "R13007",
+              "direction": "ab"
+            },
+            {
+              "id": "R13009",
+              "direction": "ba"
+            },
+            {
+              "id": "R13022",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": []
+        },
+        {
+          "id": "01602",
+          "label": "内环",
+          "stopIds": [
+            "B13022",
+            "B13012",
+            "B13031",
+            "B13022"
+          ],
+          "roads": [
+            {
+              "id": "R13009",
+              "direction": "ab"
+            },
+            {
+              "id": "R13007",
+              "direction": "ba"
+            },
+            {
+              "id": "R13012",
+              "direction": "ab"
+            },
+            {
+              "id": "R13024",
+              "direction": "ba"
+            },
+            {
+              "id": "R13022",
+              "direction": "ba"
+            },
+            {
+              "id": "R13009",
+              "direction": "ab"
+            }
+          ],
+          "waypoints": []
+        }
+      ]
+    }
+  ]
+}

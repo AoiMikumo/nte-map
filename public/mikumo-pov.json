@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "networkDatasetId": "mikumo.bus",
+  "pov": [
+    { "lineId": "bus:1", "directionId": "00101", "alignmentVersion": "1.5", "bvid": "BV1dcsG64E8u" },
+    { "lineId": "bus:1", "directionId": "00102", "alignmentVersion": "1.5", "bvid": "BV1ofs36ZEtA" },
+    { "lineId": "bus:2", "directionId": "00201", "alignmentVersion": "1.5", "bvid": "BV1Eos36cEDv" },
+    { "lineId": "bus:2", "directionId": "00202", "alignmentVersion": "1.5", "bvid": "BV1ofs36ZEtR" },
+    { "lineId": "bus:3", "directionId": "00301", "alignmentVersion": "1.5", "bvid": "BV1Lps36WENC" },
+    { "lineId": "bus:3", "directionId": "00302", "alignmentVersion": "1.5", "bvid": "BV12zs36kEkH" },
+    { "lineId": "bus:4", "directionId": "00401", "alignmentVersion": "1.2", "bvid": "BV1qbGT6SErw" },
+    { "lineId": "bus:4", "directionId": "00402", "alignmentVersion": "1.2", "bvid": "BV1jaGT6mE3L" },
+    { "lineId": "bus:5", "directionId": "00501", "alignmentVersion": "1.0", "bvid": "BV1rqRJBcEtc" },
+    { "lineId": "bus:5", "directionId": "00502", "alignmentVersion": "1.0", "bvid": "BV1rqRJBcE4Z" },
+    { "lineId": "bus:10", "directionId": "01001", "alignmentVersion": "1.3", "bvid": "BV1PLY56NEBy" },
+    { "lineId": "bus:10", "directionId": "01002", "alignmentVersion": "1.3", "bvid": "BV1sLY56NE8C" },
+    { "lineId": "bus:11", "directionId": "01101", "alignmentVersion": "1.2", "bvid": "BV1npGT69EGj" },
+    { "lineId": "bus:11", "directionId": "01102", "alignmentVersion": "1.2", "bvid": "BV1HHGT6sExn" },
+    { "lineId": "bus:12", "directionId": "01201", "alignmentVersion": "1.4", "bvid": "BV17UJ66hEun" },
+    { "lineId": "bus:12", "directionId": "01202", "alignmentVersion": "1.4", "bvid": "BV1oUJ668ESj" },
+    { "lineId": "bus:801", "directionId": "80101", "alignmentVersion": "1.1", "bvid": "BV1rP7E6PEVZ" },
+    { "lineId": "bus:801", "directionId": "80102", "alignmentVersion": "1.1", "bvid": "BV1BM7E6hEYK" },
+    { "lineId": "bus:802", "directionId": "80201", "alignmentVersion": "1.5", "bvid": "BV195yhzuEtR" },
+    { "lineId": "bus:802", "directionId": "80202", "alignmentVersion": "1.5", "bvid": "BV195yhzuEpa" },
+    { "lineId": "bus:804", "directionId": "80401", "alignmentVersion": "1.5", "bvid": "BV1FQs36eED8" },
+    { "lineId": "bus:804", "directionId": "80402", "alignmentVersion": "1.5", "bvid": "BV1cQs36eEWj" }
+  ]
+}
