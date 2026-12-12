@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>海塔地图线路工坊</title>
-<link rel="stylesheet" href="app/3.0-e2cb327d2590/vendor/leaflet.css">
-<link rel="stylesheet" href="app/3.0-e2cb327d2590/studio.css">
-<link rel="stylesheet" href="app/3.0-e2cb327d2590/map-ui.css">
+<link rel="stylesheet" href="app/3.2-ec94dfd4c97e/vendor/leaflet.css">
+<link rel="stylesheet" href="app/3.2-ec94dfd4c97e/studio.css">
+<link rel="stylesheet" href="app/3.2-ec94dfd4c97e/map-ui.css">
+<link rel="stylesheet" href="app/3.2-ec94dfd4c97e/public.css">
 </head>
 <body>
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">⤴</span><strong>海塔地图线路工坊</strong><small id="workshop-version"></small></div><nav id="tabs" aria-label="工坊功能"></nav><div class="top-actions"><button id="import">导入</button><button id="export">导出备份</button></div></header>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">⤴</span><strong>海塔地图线路工坊</strong><small id="workshop-version"></small></div><nav id="tabs" aria-label="工坊功能"></nav><div class="top-actions" hidden><button id="import">导入</button><button id="export">导出备份</button></div></header>
 <main id="workspace">
   <aside id="sidebar"><div id="panel"></div></aside>
   <section id="map-area" aria-label="线网地图"><div id="map"></div><div class="map-tools"><button id="fit">全图定位</button><button id="collapse">收起面板</button></div><div id="map-hint" hidden></div></section>
@@ -18,27 +19,29 @@
 <input type="file" id="files" accept=".json,application/json" multiple hidden>
 <dialog id="dialog"><div id="dialog-body"></div></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="app/3.0-e2cb327d2590/public-runtime.js" data-version="3.0"></script>
-<script src="app/3.0-e2cb327d2590/vendor/leaflet.js"></script>
-<script src="app/3.0-e2cb327d2590/core/map-geometry.js"></script>
-<script src="app/3.0-e2cb327d2590/core/road-curves.js"></script>
-<script src="app/3.0-e2cb327d2590/core/road-shape.js"></script>
-<script src="app/3.0-e2cb327d2590/core/region-labels.js"></script>
-<script src="app/3.0-e2cb327d2590/core/workshop-font.js"></script>
-<script src="app/3.0-e2cb327d2590/core/road-routing.js"></script>
-<script src="app/3.0-e2cb327d2590/core/route-format.js"></script>
-<script src="app/3.0-e2cb327d2590/core/label-layout.js"></script>
-<script src="app/3.0-e2cb327d2590/core/arrow-layout.js"></script>
-<script src="app/3.0-e2cb327d2590/core/image-watermark.js"></script>
-<script src="app/3.0-e2cb327d2590/core/poster.js"></script>
-<script src="app/3.0-e2cb327d2590/core/station-ids.js"></script>
-<script src="app/3.0-e2cb327d2590/core/data-schema.js"></script>
-<script src="app/3.0-e2cb327d2590/core/route-reader.js"></script>
-<script src="app/3.0-e2cb327d2590/core/editing-format.js"></script>
-<script src="app/3.0-e2cb327d2590/project.js"></script>
-<script src="app/3.0-e2cb327d2590/regions.js"></script>
-<script src="app/3.0-e2cb327d2590/render.js"></script>
-<script src="app/3.0-e2cb327d2590/studio.js"></script>
-<script src="app/3.0-e2cb327d2590/editor.js"></script>
-<script src="app/3.0-e2cb327d2590/exchange.js"></script>
+<script src="app/3.2-ec94dfd4c97e/public-runtime.js" data-version="3.2"></script>
+<script src="app/3.2-ec94dfd4c97e/vendor/leaflet.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/map-geometry.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/road-curves.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/road-shape.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/region-labels.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/workshop-font.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/road-routing.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/station-marker.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/route-format.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/label-layout.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/arrow-layout.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/image-watermark.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/poster.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/station-ids.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/data-schema.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/route-reader.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/editing-format.js"></script>
+<script src="app/3.2-ec94dfd4c97e/project.js"></script>
+<script src="app/3.2-ec94dfd4c97e/regions.js"></script>
+<script src="app/3.2-ec94dfd4c97e/render.js"></script>
+<script src="app/3.2-ec94dfd4c97e/core/public-migration.js"></script><script src="app/3.2-ec94dfd4c97e/core/road-labels.js"></script><script src="app/3.2-ec94dfd4c97e/public-roads.js"></script><script src="app/3.2-ec94dfd4c97e/public-stops.js"></script>
+<script src="app/3.2-ec94dfd4c97e/studio.js"></script>
+<script src="app/3.2-ec94dfd4c97e/editor.js"></script>
+<script src="app/3.2-ec94dfd4c97e/exchange.js"></script>
 </body></html>
