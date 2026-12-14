@@ -16,6 +16,9 @@
   Cache-Control: no-cache
 /release.json
   Cache-Control: no-cache
+/SCHEMATIC-LICENSE.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
 /app/*
   Cache-Control: public, max-age=31536000, immutable
 /data/*
