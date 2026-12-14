@@ -4,6 +4,8 @@
   Cache-Control: no-cache
 /network*
   Cache-Control: no-cache
+/guidance*
+  Cache-Control: no-cache
 /editor
   Cache-Control: no-cache
 /stations*
