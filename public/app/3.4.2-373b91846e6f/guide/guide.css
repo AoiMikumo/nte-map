@@ -1,0 +1,52 @@
+main{grid-template-columns:288px minmax(0,1fr)}
+body{overflow:hidden}
+aside{padding:16px;scrollbar-width:thin}
+.sources button{font-size:13px}
+h2{font-size:18px;letter-spacing:.02em;margin:17px 0 4px}
+p{margin:6px 0 12px}
+#copy{width:100%;border-color:#a3c5b9;color:var(--teal);font-weight:600}
+#copy:hover{background:#e0f0e8}
+.entry button{padding:5px 2px;font-size:14px}
+.entry small{font-size:12px}
+.entry input{flex:none}
+#list .entry.active{box-shadow:inset 3px 0 #14725e;border-radius:4px}
+#list .entry.active button{font-weight:700}
+#filters>.row{margin-top:14px}
+.tools{gap:7px;border-top:1px solid var(--line)}
+#empty{position:absolute;inset:0;background:var(--panel);display:grid;place-items:center;text-align:center;padding:24px;z-index:2}
+#empty div{max-width:390px}
+#empty h2{font-size:21px}
+#detail{color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
+#next{margin-top:8px}
+#design{margin-top:12px}
+#design label,#choose label{display:flex;align-items:center;gap:7px;margin:9px 0;font-size:13px}
+input:not([type=checkbox]),select{flex:1;min-width:0;width:100%;height:34px;border:1px solid #bdd2c7;border-radius:5px;color:var(--ink);font:inherit;padding:4px 8px}
+.actions{margin:4px 0;justify-content:space-between}
+#remove{color:#995041}
+#saved{font-size:12px}
+#choices label{margin:0;padding:6px 4px;border-bottom:1px solid #e5ebe6}
+#choices small{margin-left:auto}
+#skips{white-space:pre-line}
+#menu,#emptyMenu{display:none}
+body.locked #paper svg{pointer-events:none}
+body.locked #select,body.locked #undo,body.locked #help,body.locked #all,body.locked #design,body.locked #tips,body.locked #list input{display:none}
+#output{max-width:96vw}
+@media(max-width:1100px){
+ main{grid-template-columns:254px minmax(0,1fr)}
+ aside{padding:10px}
+}
+@media(max-width:760px){
+ main{display:block}
+ section{height:100%}
+ aside{position:absolute;inset:0 auto 0 0;width:min(90vw,292px);padding:14px;z-index:5;box-shadow:0 0 0 100vw #183f3345;display:none}
+ main.expanded aside{display:block}
+ #menu{display:block}
+ #emptyMenu{display:block;position:absolute;top:12px;left:12px}
+ .tools{justify-content:flex-start;gap:5px;padding:8px}
+ .tools button{padding:5px 7px;font-size:12px}
+ #ratio{min-width:34px}
+ #info{font-size:11px}
+ .dialog-bottom small{display:none}
+ .dialog-top,.dialog-bottom{padding:9px;gap:5px}
+ #proof{height:calc(88dvh - 118px)}
+}

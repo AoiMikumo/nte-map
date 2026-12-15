@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "workshopVersion": "3.4.1",
+  "workshopVersion": "3.4.2",
   "networks": {
     "mikumo": {
       "networkVersion": "1.5",
       "dataVersion": "1.5.9",
       "file": "data/mikumo-bus-1.5.9.json",
-      "guideFile": "data/guide-mikumo-e64e1be88489.json"
+      "guideFile": "data/guide-mikumo-46d224f3a07e.json"
     },
     "game": {
       "dataVersion": "1.0",
       "file": "data/海塔地图-游戏公交复原-1.0-交通1.5.9.json",
-      "guideFile": "data/guide-game-f1067d8e5f70.json"
+      "guideFile": "data/guide-game-2ca86bc7cd7f.json"
     }
   },
   "regions": {
