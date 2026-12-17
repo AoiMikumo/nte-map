@@ -1,0 +1,161 @@
+/* 搜索框在地图外层，不接收地图拖动和放置事件。 */
+.group-trams{align-items:center;justify-content:space-between;margin:8px 0;gap:6px}
+.group-trams span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.tram-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:6px;margin:12px 0}
+.tram-options .checkrow{padding:7px 8px;background:#f1f6f3;border-radius:5px;cursor:pointer}
+.map-search{position:absolute;left:58px;top:11px;z-index:1002;width:min(350px,calc(100% - 260px));color:var(--ink)}
+.search-field,.search-results{background:var(--panel);border:1px solid #c0d1c6;border-radius:8px;box-shadow:0 3px 14px #091e2838}
+.search-field{display:flex;align-items:center;gap:9px;padding:0 11px;min-height:39px}
+.search-lens{flex:none;width:14px;height:14px;border:2px solid var(--teal);border-radius:50%;position:relative;margin-right:3px}
+.search-lens:after{content:"";position:absolute;width:6px;height:2px;background:var(--teal);transform:rotate(45deg);bottom:-2px;right:-5px}
+#global-search{flex:1;min-width:0;border:0;background:transparent;outline:0;padding:7px 2px}
+#global-search::-webkit-search-cancel-button{display:none}
+.search-field:focus-within{outline:2px solid #36a98f;outline-offset:1px}
+.search-reset,.note-mark{color:var(--teal);background:transparent;border:0;font-size:18px;padding:0 4px}
+.map-search:not(.has-value) .search-reset{visibility:hidden}
+.search-results{margin-top:6px;max-height:min(46vh,395px);overflow:auto;padding:4px}
+.search-row{display:flex;align-items:center;gap:7px;border:0;background:transparent;text-align:left;width:100%;padding:8px}
+.search-row:hover,.search-row.current{background:#e1eee7}
+.search-row strong,.search-row small{overflow-wrap:anywhere}
+.search-row .muted{margin-left:auto;text-align:right}
+.result-kind,.current-tag{flex:none;background:#e4eee7;color:#17634f;padding:2px 5px;border-radius:4px}
+.search-empty,.road-card{padding:12px}
+.road-card{background:#edf4ed;border-left:3px solid #258671;border-radius:4px;margin:13px 0}
+.road-card>.plain{display:block;padding:5px 0 0}
+.road-title,.road-row,.road-link,.snap-summary,.road-key,.candidate{display:flex;align-items:center;gap:7px}
+.road-title h2,.road-link span,.seq span,.via-title,.snap-summary small,.choice-text,.card h3{overflow-wrap:anywhere;min-width:0}
+.road-key{gap:18px;font-size:12px;color:var(--muted);margin:14px 0 5px}
+.road-key span:before{content:'';display:inline-block;width:15px;border-radius:4px;border-top:4px solid #2da28a;vertical-align:middle;margin-right:6px}
+.road-key span:nth-child(2):before{border-color:#509ad9}
+.road-key span:nth-child(3):before{border-color:#e7993b}
+.road-list{border-top:1px solid var(--border);padding:5px 0}
+.road-list summary{padding:7px 2px}
+.road-list summary small{float:right;font-weight:400}
+.road-link{flex:1;min-width:0;justify-content:space-between;text-align:left;background:transparent;border:0;padding:7px 8px}
+.road-link small{white-space:nowrap}
+.road-row .note-mark{order:-1;margin-right:-10px;font-size:15px}
+.road-choices{padding:18px 15px}
+.candidate{width:100%;justify-content:space-between;text-align:left;padding:10px 11px;margin:7px 0}
+.candidate.previewing{border-color:#388878;background:#e6f4eb;box-shadow:inset 3px 0 var(--teal)}
+.choice-distance,.choice-text{display:grid;gap:2px}
+.choice-distance{justify-items:end;color:#206151}
+.pole-row{border:0;border-top:1px solid #dfe7df;justify-content:flex-end;padding:7px 0 2px}
+.pole-row button:first-child{margin-right:auto;font-weight:650}
+.snap-summary{justify-content:space-between;margin-bottom:6px}
+.snap-summary button,.via-change{flex:none;padding:3px;font-size:12px}
+.selected-snap small{color:var(--teal);font-weight:600}
+.seq.via-row{flex-wrap:wrap}
+.via-title{flex:1;text-align:left}
+.road-thumb{flex:0 0 49px;background:#eaf2ef;border-radius:7px}
+.road-thumb svg{display:block}
+.choice-text{flex:1}
+.choice-distance{flex:none;font-variant-numeric:tabular-nums}
+.choice-end{border:1px solid white;background:#123538;color:white;text-align:center;border-radius:6px;font:600 12px/20px "Microsoft YaHei",sans-serif;pointer-events:none}
+.via-diamond:not(.leaflet-interactive),.selecting-road .leaflet-marker-icon{pointer-events:none!important}
+.via-diamond{box-sizing:border-box;padding:7px}
+.via-diamond i{display:block;width:12px;height:12px;border-radius:3px;transform:rotate(45deg);background:white;border:3px solid #14564e;box-shadow:0 0 0 1.5px white,0 2px 5px #0008}
+.via-diamond.chosen i{transform:rotate(45deg) scale(1.25);border-color:#00483e;background:#defff7}
+.via-details{order:1;flex-basis:100%;padding:4px 8px;background:#f9fcfa;border-radius:6px}
+.via-meter,.via-meter .field{display:flex;gap:6px;align-items:center}
+.via-meter .field{flex:1;flex-direction:row;justify-content:space-between;margin:0}
+.via-meter input{width:104px;min-width:0;padding:4px;text-align:right}
+.via-details input[type=range]{width:100%;accent-color:var(--teal);margin:9px 0;cursor:pointer}
+.via-details .snap-summary button{padding:1px}
+.leaflet-pane.road-labels{z-index:430;pointer-events:none;user-select:none}
+.road-labels .rl-name{display:block;position:absolute;top:0;left:0;white-space:nowrap;padding:1px 4px;
+  color:#fffdf2;font-weight:600;font-size:14px;line-height:19px;letter-spacing:.03em;
+  text-shadow:0 0 2px #071c24,0 0 4px #071c24,1px 1px 2px #071c24,-1px -1px 2px #071c24}
+.road-labels .rl-selected{background:#224139ef;color:#ffe168;border-radius:4px}
+.road-labels .has-note{pointer-events:auto;cursor:help}
+.road-labels .has-note:after{content:" ⓘ";font-size:12px}
+.road-hint{font-size:12px}
+/* Leaflet 的图层标签内还有一层 span。三个选项共用同一套间距和基线。 */
+.leaflet-control-layers-overlays label>span,.leaflet-control-layers-list>.checkrow{display:flex;align-items:center;gap:5px;padding:0;line-height:1.65}
+.leaflet-control-layers-list input[type=checkbox]{position:static;margin:0;accent-color:var(--teal)}
+#map-hint{pointer-events:none}
+@media(max-width:935px){
+ .map-search{width:calc(100% - 78px)}
+ .map-tools{top:auto;bottom:10px;right:10px;flex-direction:column}
+ .search-results{max-height:min(36vh,300px)}
+}
+@media(max-width:650px){
+ .map-search{top:8px;left:54px;width:calc(100% - 64px)}
+ .search-field{min-height:34px}
+ .map-tools button{font-size:12px;padding:3px 6px}
+ .search-results{max-height:26vh}
+ #map-hint{bottom:6px;font-size:12px;max-width:50%;padding:5px}
+ .leaflet-control-layers-expanded{font-size:11px;padding:4px 6px}
+}
+
+/* 线网来源在收起侧栏后仍可见。 map-tools 和搜索框占据地图上方。 */
+.network-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;border-radius:8px;background:#e6eee7;padding:4px;margin-bottom:17px}
+.network-switch button{font-size:13px;white-space:nowrap;border:0;padding:8px 4px;color:#47645b;background:transparent}
+.network-switch button:hover{background:#f7fbf7}
+.network-switch button[aria-pressed=true]{background:#075e52;color:white;font-weight:600;box-shadow:0 1px 4px #00392626}
+.network-switch button[data-network=game][aria-pressed=true]{background:#2d547a}
+.source-stamp{position:absolute;z-index:550;pointer-events:none;bottom:17px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff;background:#11443ef2;border-radius:18px;box-shadow:0 2px 7px #06141e42;padding:5px 13px;font-size:12px;border:1px solid #ffffff4d}
+.source-stamp[data-source=game]{background:#23405df5}
+.source-stamp[data-source=mine]{background:#263934ed}
+#map-hint:not([hidden])~.source-stamp{top:64px;bottom:auto}
+.network-meta{margin:5px 0;color:var(--muted);font-size:13px}
+.network-note{margin:10px 0 14px;padding:8px 10px;background:#edf3ee;border-radius:5px}
+.line-nav,.copy-result,.line-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.line-nav .plain{padding:5px 2px;font-size:13px}
+.personal-actions{display:flex;gap:inherit}
+#copy-link{display:inline-flex;align-items:center;gap:6px;color:var(--teal);font-weight:600;white-space:nowrap}
+#copy-link:before{content:'';width:15px;height:15px;background:currentColor;mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-width='2.3' d='M10 6l3-3a5.65 5.65 0 018 8l-3 3M14 18l-3 3a5.65 5.65 0 01-8-8l3-3M8 16l8-8'/%3E%3C/svg%3E")}
+.network-title{margin:0}
+.related-results{margin:4px 4px 0;padding:8px 5px 3px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.search-row[data-rank="3"] .muted{color:#246a58}
+.search-row strong{flex-shrink:0;max-width:46%}
+.line-heading{justify-content:flex-start;margin:9px 0 12px;gap:9px}
+.line-heading h1{margin:0}.line-heading small{margin-left:auto}
+.network-list{margin-top:12px}
+.network-row{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:12px 5px;border:0;border-top:1px solid #dbe4dc;border-radius:0;background:transparent}
+.network-row:hover{background:#edf4ed}
+.network-row .swatch{height:36px;width:6px}
+.network-name strong{font-size:16px}.network-name .sub{margin-top:2px}
+.chevron{font-size:21px;margin-left:auto;color:var(--muted)}
+.related-title{font-size:14px;margin:15px 0 6px}
+.related-source{margin:9px 0 13px}
+.related-source h4{margin:0 0 3px;font-size:12px;color:var(--teal);background:#edf5f1;padding:5px 8px;border-radius:4px}
+.related-source[data-source=game] h4{color:#2d547a;background:#eef3fa}
+.related-source[data-source=mine] h4{color:#475349;background:#f1f1ec}
+.related-line{display:flex;align-items:center;gap:5px;padding:5px 3px;flex-wrap:wrap}
+.related-line+.related-line{border-top:1px solid #e7ece7}
+.related-line .swatch{height:15px;width:5px}
+.route-name{font-weight:600;text-align:left;flex:1;min-width:64px;overflow-wrap:anywhere;padding:4px}
+.route-direction{font-size:12px;padding:4px 8px;max-width:100%;overflow-wrap:anywhere}
+.pov-link{display:block;color:#0b564b;font-weight:600;text-decoration:none;text-align:center;background:#e2f2e9;border:1px solid #b4d7c7;border-radius:6px;padding:9px}
+.pov-link:hover{text-decoration:underline}
+.stop-sequence{list-style:none;padding:0 0 0 2px;margin:8px 0 15px}
+.stop-sequence li{display:flex;align-items:center;gap:7px;min-height:38px;position:relative}
+.stop-sequence li:not(:last-child):after{content:'';position:absolute;background:var(--line-color);left:10px;width:3px;top:50%;height:100%}
+.stop-sequence small{font-size:11px;z-index:1;text-align:center;flex:none;width:23px;line-height:19px;border:2px solid var(--line-color);background:white;border-radius:50%;font-variant-numeric:tabular-nums}
+.stop-sequence button:first-of-type{color:var(--ink);text-align:left;padding-left:5px}
+.stop-sequence button:last-child{margin-left:auto;font-size:12px;flex:none}
+.blank-options{display:grid;gap:10px;margin:16px 0}
+.copy-choices .line-nav{border-top:1px solid var(--border);padding:4px 0}.copy-choices label{flex:1}
+.copy-result{background:#e3f2df;color:#205b46;padding:5px 10px;border-radius:6px;margin-bottom:15px;font-size:13px}
+.copy-error{color:#933925}
+@media(max-width:650px){
+ .network-switch{margin-bottom:10px}.network-row{padding:9px 4px}
+ .source-stamp{font-size:11px;padding:4px 9px;bottom:10px}
+ .top{gap:5px}.brand{gap:6px}.brand small{font-size:10px}
+ .top-actions{gap:4px}.top-actions button{font-size:12px}
+ nav{justify-content:space-between}nav button{font-size:13px;padding:6px 7px}
+ footer{font-size:10px}#edition{white-space:nowrap}
+}
+@media(max-width:460px){
+ #copy-link:before{display:none}
+ .top .brand{font-size:14px}.brand .mark{display:none}
+ .top-actions button{padding:5px 4px}
+}
+@media(max-width:395px){
+ .brand .mark{display:none}.top{padding-inline:6px}
+ .source-stamp{left:45%}
+}
+
+#modules{overflow:hidden}
+#modules iframe{display:block}
+#modules iframe[hidden]{display:none}

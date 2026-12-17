@@ -1,0 +1,48 @@
+:root{--ink:#193730;--teal:#075e52;--line:#d4ded7;--muted:#576f66;--soft:#eef4ef;--panel:#fafbf7}
+[hidden]{display:none!important}
+body{background:var(--panel);color:var(--ink);font:14px/1.5 "LXGW WenKai Mono GB","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+button{font:inherit;background:white;border:1px solid #cddbd2;border-radius:6px;padding:6px 11px;color:var(--ink)}
+button:hover,.entry:hover,.entry.active{background:#e4f1e9}
+button:focus-visible,input:focus-visible{outline:2px solid #2e9378;outline-offset:2px}
+button.primary,#download{background:var(--teal);color:white;font-weight:600;border-color:var(--teal)}
+button.primary:hover,#download:hover{background:#0c7362}
+small{color:var(--muted);font-size:13px}
+main{height:100dvh;grid-template-columns:252px minmax(0,1fr)}
+aside{padding:14px;background:var(--panel);border-color:var(--line)}
+.sources{display:flex;background:#e8efea;padding:3px;border-radius:8px}
+.sources button{flex:1;background:none;border:0;padding:6px 2px;white-space:nowrap}
+.sources button[aria-pressed=true]{background:white;color:var(--teal);font-weight:bold;box-shadow:0 1px 3px #163c3326}
+.tools{display:flex;align-items:center}
+#restore{margin-left:4px}
+.link{color:var(--teal);padding:3px;border:0;background:none;font-size:13px}
+#filters>.row{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+#list{display:flex;flex-direction:column;gap:1px}
+.entry{padding:2px 4px}
+.entry button{font-weight:500;gap:9px}
+.entry i{height:6px;width:23px}
+.entry small,aside p,#tips,footer{color:var(--muted);font-size:12px}
+.entry input{margin:3px 4px 3px 0;accent-color:var(--teal)}
+#hint{margin:0 0 8px}
+details{font-size:13px;color:var(--teal)}
+summary{cursor:pointer;font-weight:600}
+section{background:#eef2ef}
+.tools{padding:10px 16px;background:#f7f9f7}
+.tools button{font-size:13px}
+.tools button[aria-pressed=true]{background:#dcefe5;border-color:#90b8a7;color:var(--teal);font-weight:600}
+#ratio{min-width:48px;text-align:center;font-size:13px}
+#paper{border-color:var(--line)}
+footer{background:#f7f9f7;padding:7px 16px}
+hr{margin:13px 0}
+dialog{border:1px solid var(--line);padding:0;border-radius:12px;color:var(--ink);box-shadow:0 18px 90px #12352c33}
+dialog::backdrop{background:#102f2c80}
+.dialog-top,.dialog-bottom{display:flex;align-items:center;gap:10px;padding:12px 18px;background:var(--panel)}
+.dialog-top{border-bottom:1px solid var(--line);font-size:16px}
+.dialog-top button{font-size:14px}
+.dialog-bottom{border-top:1px solid var(--line)}
+#output{width:min(1440px,95vw)}
+#proof{display:block;object-fit:contain;width:100%;height:calc(92dvh - 130px)}
+#message{position:fixed;bottom:36px;left:50%;transform:translateX(-50%);background:#163c33;color:white;border-radius:8px;padding:10px 18px;z-index:10}
+
+@media(max-width:1580px){#tips{display:none}}
+@media(max-width:1100px){main{grid-template-columns:210px minmax(0,1fr)}aside{padding:10px}.tools{gap:5px;padding:8px}.tools button{padding:5px 7px}}
+@media(max-width:900px){main{grid-template-columns:178px minmax(0,1fr)}.tools .grow{display:none}.tools{justify-content:center}}

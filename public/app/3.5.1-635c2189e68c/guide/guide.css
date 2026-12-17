@@ -1,0 +1,77 @@
+main{grid-template-columns:288px minmax(0,1fr)}
+#signPanel .sources button{padding-inline:1px}
+#signPanel .sources{width:100%}
+#signInfo button{margin:8px 0}
+#signNav{scrollbar-width:thin}
+#signBatchDialog{width:min(560px,94vw);max-height:90dvh;overflow:hidden}
+#signBatchDialog[open]{display:flex;flex-direction:column}
+#signBatchDialog .batch-body{overflow:auto;padding:16px 18px}
+#batchHint{color:var(--muted);margin:0 0 14px}
+#batchModes{margin-bottom:12px}
+#batchActions{display:flex;gap:6px;align-items:center}
+#batchActions button{font-size:13px;padding:4px 11px}
+#batchOptions{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));margin-top:10px;gap:6px;max-height:36vh;overflow:auto}
+#batchOptions label{border:1px solid var(--line);border-radius:6px;display:flex;gap:6px;align-items:center;cursor:pointer;padding:9px 6px;overflow-wrap:anywhere}
+#batchOptions label:has(:checked){background:#edf6f1;border-color:#89b4a4;color:var(--teal)}
+#batchOptions input{accent-color:var(--teal)}
+#batchIssues{color:#8e4819;overflow-wrap:anywhere}
+#batchIssues label{display:grid;grid-template-columns:1fr 160px;align-items:center;margin-bottom:8px}
+#batchIssues details{margin-top:10px}
+#batchIssues summary{cursor:pointer}
+#batchProgress progress{width:100%;accent-color:var(--teal)}
+#signBatchDialog.working .batch-body>*:not(#batchProgress){display:none}
+#signBatchDialog.working #batchStart{display:none}
+#signBar button{white-space:nowrap}
+@media(max-width:760px){#signSize{display:none}#signBar{gap:6px}#signBar b{width:100%;font-size:14px}}
+@media(max-width:760px){#signNav button{padding:4px 8px}main aside{top:48px}}
+body{overflow:hidden}
+aside{padding:16px;scrollbar-width:thin}
+.sources button{font-size:13px}
+h2{font-size:18px;letter-spacing:.02em;margin:17px 0 4px}
+p{margin:6px 0 12px}
+#copy{width:100%;border-color:#a3c5b9;color:var(--teal);font-weight:600}
+#copy:hover{background:#e0f0e8}
+.entry button{padding:5px 2px;font-size:14px}
+.entry small{font-size:12px}
+.entry input{flex:none}
+#list .entry.active{box-shadow:inset 3px 0 #14725e;border-radius:4px}
+#list .entry.active button{font-weight:700}
+#filters>.row{margin-top:14px}
+.tools{gap:7px;border-top:1px solid var(--line)}
+#empty{position:absolute;inset:0;background:var(--panel);display:grid;place-items:center;text-align:center;padding:24px;z-index:2}
+#empty div{max-width:390px}
+#empty h2{font-size:21px}
+#detail{color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
+#next{margin-top:8px}
+#design{margin-top:12px}
+#design label,#choose label{display:flex;align-items:center;gap:7px;margin:9px 0;font-size:13px}
+input:not([type=checkbox]),select{flex:1;min-width:0;width:100%;height:34px;border:1px solid #bdd2c7;border-radius:5px;color:var(--ink);font:inherit;padding:4px 8px}
+.actions{margin:4px 0;justify-content:space-between}
+#remove{color:#995041}
+#saved{font-size:12px}
+#choices label{margin:0;padding:6px 4px;border-bottom:1px solid #e5ebe6}
+#choices small{margin-left:auto}
+#skips{white-space:pre-line}
+#menu,#emptyMenu{display:none}
+body.locked #paper svg{pointer-events:none}
+body.locked #select,body.locked #undo,body.locked #help,body.locked #all,body.locked #design,body.locked #tips,body.locked #list input{display:none}
+#output{max-width:96vw}
+@media(max-width:1100px){
+ main{grid-template-columns:254px minmax(0,1fr)}
+ aside{padding:10px}
+}
+@media(max-width:760px){
+ main{display:block}
+ section{height:100%}
+ aside{position:absolute;inset:0 auto 0 0;width:min(90vw,292px);padding:14px;z-index:5;box-shadow:0 0 0 100vw #183f3345;display:none}
+ main.expanded aside{display:block}
+ #menu{display:block}
+ #emptyMenu{display:block;position:absolute;top:12px;left:12px}
+ .tools{justify-content:flex-start;gap:5px;padding:8px}
+ .tools button{padding:5px 7px;font-size:12px}
+ #ratio{min-width:34px}
+ #info{font-size:11px}
+ .dialog-bottom small{display:none}
+ .dialog-top,.dialog-bottom{padding:9px;gap:5px}
+ #proof{height:calc(88dvh - 118px)}
+}

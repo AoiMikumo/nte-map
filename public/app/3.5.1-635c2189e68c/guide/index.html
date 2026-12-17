@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>导视设计 · 海塔地图工坊</title>
+<link rel="stylesheet" href="schematic-workbench.css">
+<link rel="stylesheet" href="panel.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="signs.css">
+<nav id="signNav" aria-label="导视类型">
+  <button data-kind="metro" aria-pressed="true">线网示意图</button>
+  <button data-kind="sticker">车内贴纸</button><button data-kind="lcd">LCD</button>
+  <button data-kind="pids">PIDS</button><button data-kind="plate">站牌</button>
+</nav>
+<div id="signWorkspace" hidden>
+  <div id="signPanel">
+    <div id="signFields"></div>
+    <div id="signSwitches"></div>
+    <div id="signInfo" aria-live="polite"></div>
+    <details id="signAliases"><summary>线路简称</summary>
+      <p>仅用于本次导视预览。图上简称最多 6 个半角字符，含内、外后缀。汉字计 2 个。</p>
+      <div id="signNames"></div>
+    </details>
+  </div>
+  <div id="signStage">
+    <div id="signBar"><b id="signTitle"></b><small id="signSize"></small>
+      <span class="grow"></span><button id="signDownload" class="primary" disabled>下载 PNG</button>
+    </div>
+    <div id="signView"><div id="signProof" role="img"></div></div>
+  </div>
+</div>
+
+<dialog id="output">
+  <div class="dialog-top"><b>成图预览</b><small id="size"></small><span class="grow"></span><button data-close>关闭</button></div>
+  <img id="proof" alt="成图">
+  <div class="dialog-bottom"><small>SVG 保留文字，建议安装霞鹜文楷等宽 GB。PNG 固定当前字形。</small><span class="grow"></span><button id="svg">导出 SVG</button><button class="primary" id="png">导出 PNG</button></div>
+</dialog>
+<div id="message" role="status" hidden></div>
+
+<main>
+<aside>
+  <div class="sources" role="group" aria-label="选择线网">
+    <button data-src="mikumo">四季秋自制</button><button data-src="game">游戏原版</button><button data-src="mine">我的线网</button>
+  </div>
+  <div id="preset">
+    <h2 id="heading"></h2><p id="intro"></p>
+    <button id="copy">复制到我的线网</button>
+  </div>
+  <div id="personal" hidden>
+    <div class="row"><b class="grow">我的排版</b><button id="create" class="link">＋ 新建方案</button></div>
+    <div id="manage">
+      <select id="schemes" aria-label="排版方案"></select>
+      <div class="row actions"><button id="rename" class="link">重命名</button><button id="duplicate" class="link">另存一份</button><button id="remove" class="link">删除</button></div>
+    </div>
+    <small id="saved" role="status"></small>
+  </div>
+  <form id="choose" hidden>
+    <h2>选线制图</h2>
+    <label>方案名称<input id="name" maxlength="32" required></label>
+    <div class="row"><b class="grow">选择线路</b><button type="button" class="link" id="checkAll">全选</button><button type="button" class="link" id="checkNone">清空</button></div>
+    <div id="choices"></div><p id="count"></p>
+    <details id="excluded"><summary>未收录的草稿</summary><p id="skips"></p></details>
+    <div class="row"><button type="submit" id="generate" class="primary grow">生成示意图</button><button type="button" id="cancel">取消</button></div>
+  </form>
+  <div id="filters" hidden>
+  <details id="design"><summary>成图设置</summary>
+    <label>图片标题<input id="title" maxlength="40"></label>
+    <label>画幅<select id="aspect"><option value="auto">适应线网</option><option value="wide">横版 16∶9</option><option value="square">方形 1∶1</option><option value="tall">竖版 3∶4</option></select></label>
+    <label><input type="checkbox" id="originalColors">使用线路设计中的线色</label>
+    <label><input type="checkbox" id="names" checked>显示站名</label>
+    <label><input type="checkbox" id="legend">显示线路图例</label>
+  </details>
+  <div class="row"><b id="listTitle" class="grow">收录线路</b><button class="link" id="all">全选</button></div>
+  <div id="list"></div>
+  <hr>
+  <p id="hint"></p><details id="help"><summary>调整操作</summary>
+  <p><span id="lineHelp">拖到邻线换序，拉远改走向。</span>拖着线时滚动滚轮或按空格换走法。也可以点一下线，就地选弯形。</p>
+  <p>把对向单停的相邻站拖到一起合并，双击合并站拆开。所有停靠线路都要符合条件。</p>
+  <p>按住 Shift 拖框，拖动框内或用方向键整体移动。Esc 取消，Ctrl+Z 撤销上一步。</p>
+  <p>勾选线路决定出图范围，彩色图可点击路号临时高亮。拖动站名或站点调整位置，双击站名切换横竖排。</p>
+  <p>滚轮缩放，拖空白处平移。方案自动保存到本浏览器，导出全量备份可跨设备继续编辑。</p></details>
+  </div>
+</aside>
+<section>
+  <div id="empty" role="status"><div><h2 id="status">正在读取线网…</h2><p id="detail"></p><button id="next" class="primary" hidden></button></div></div>
+  <div class="tools">
+    <button id="menu" aria-label="切换线路面板">线路</button>
+    <button id="color">彩色线路</button><button id="mono">单色覆盖</button>
+    <button id="select" title="也可以按住 Shift 拖动"><svg viewBox="0 0 24 20"><rect x="2" y="2" width="20" height="16" rx="2" stroke-dasharray="4 4"/></svg> 框选移动</button>
+    <span id="tips"></span>
+    <button id="undo" title="Ctrl+Z">撤销</button><span class="grow"></span><button id="minus" aria-label="缩小">−</button><span id="ratio"></span><button id="plus" aria-label="放大">＋</button><button id="fit">适应画布</button><button id="download">预览与出图</button>
+  </div>
+  <div id="paper"></div>
+  <div id="bends" hidden role="group" aria-label="改变这段线的走向">
+    <button data-bend="auto"><svg viewBox="0 0 24 20"><path d="M2 16 H6 L18 4 H22"/></svg> 自由</button>
+    <button data-bend="square"><svg viewBox="0 0 24 20"><path d="M2 16 H8 Q11 16 11 13 V7 Q11 4 14 4 H22"/></svg> 直角</button>
+    <button data-bend="fold"><svg viewBox="0 0 24 20"><path d="M4 2 H17 Q20 2 20 5 V7 Q20 10 17 10 H7 Q4 10 4 13 V15 Q4 18 7 18 H20"/></svg> 回折</button>
+  </div>
+  <div id="cue" hidden></div>
+  <footer id="info" aria-live="polite"></footer>
+</section>
+</main>
+<script type="application/json" id="snapshot">{}</script>
+<script src="schematic.js"></script>
+<script src="schematic-edit.js"></script>
+<script src="schematic-selection.js"></script>
+<script src="schematic-stops.js"></script>
+<script src="schematic-spacing.js"></script>
+<script src="schematic-coverage.js"></script>
+<script src="schematic-svg.js"></script>
+<script src="route-format.js"></script>
+<script src="metro-project.js"></script>
+<script>const datasets=[];</script>
+<script src="schematic-workbench.js"></script>
+<script src="sheet.js"></script>
+<script src="guide.js"></script>
+<script src="tram.js"></script>
+<script src="sign-model.js"></script>
+<script src="sign-render.js"></script>
+<script src="sign-batch.js"></script>
+<script src="batch-ui.js"></script>
+<script src="signs.js"></script>
+</html>
