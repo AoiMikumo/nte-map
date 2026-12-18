@@ -1,0 +1,10 @@
+#signNav #guideSortEntry{display:inline-flex;gap:5px;align-items:center;margin-left:auto;color:var(--teal);font-weight:500;font-size:13px;position:sticky;right:0;background:#fff;padding-inline:10px;box-shadow:-6px 0 8px 2px white}
+#signNav #guideSortEntry:hover{background:#eaf3ed}
+@media(max-width:660px){#signNav{padding:0 6px;gap:2px}#signNav button{padding:6px 7px;font-size:13px}#signNav #guideSortEntry{padding:6px}}
+@media(max-width:475px){#signNav #guideSortEntry span{display:none}#signNav #guideSortEntry svg{width:19px;height:19px}}
+@media(max-width:380px){#signNav button{padding-inline:4px}}
+@media(max-width:600px){
+ #signFields .signField:has(#sign-network),#signFields .signField:has(#sign-pole),#signFields .signField:has(#sign-slots),#signFields label:has(#sign-coach){grid-column:1/-1}
+ #sign-pole{max-height:128px}
+ #signFields .signField{margin-bottom:4px}
+}

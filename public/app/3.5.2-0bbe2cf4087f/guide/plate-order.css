@@ -1,0 +1,74 @@
+#signBody{display:flex;flex:1;min-height:0;min-width:0}
+#signView{min-width:0;container-type:inline-size}
+#plateOrder{display:flex;flex-direction:column;flex:0 0 286px;min-height:0;background:white;border-right:1px solid var(--line)}
+.orderTop{display:flex;gap:10px;align-items:center;padding:14px 14px 0}
+.orderTop strong{font-size:15px}
+#orderHelp{display:block;margin:3px 14px 12px;font-size:12px}
+#orderRows{overflow:auto;flex:1;padding:0 14px 18px;scrollbar-width:thin;overscroll-behavior:contain}
+.orderFace{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;border-radius:0;padding:6px 0;font-weight:600;font-size:13px;color:var(--teal)}
+.orderFace.inView{background:#e5f3ec;box-shadow:inset 3px 0 var(--teal);padding-inline:8px}
+.orderFace span{font-weight:400;font-variant-numeric:tabular-nums;color:var(--muted)}
+.orderPage{margin:0 0 12px;border-block:1px solid #cfdcd4}
+.orderRow{display:flex;position:relative;align-items:center;min-height:40px;cursor:grab;user-select:none;white-space:nowrap;background:white}
+.orderRow+.orderRow{border-top:1px solid #e7ece9}
+.orderRow:hover,.orderRow:focus-within{background:#f1f7f4}
+.orderRow b{font:700 17px DINish,"Microsoft YaHei",sans-serif;color:#005681;min-width:42px;margin-right:5px}
+.orderRow .orderDest{font-size:13px;text-overflow:ellipsis;overflow:hidden;flex:1;min-width:0;padding-right:3px}
+.orderRow button{border:0;border-radius:4px;padding:0;display:grid;place-content:center;flex:none;background:none;color:#68847b}
+.orderRow .orderGrip{width:26px;height:36px;cursor:grab;touch-action:none}
+.orderGrip:before{content:"";display:block;width:12px;height:18px;background:radial-gradient(circle,#8ba29b 1.4px,transparent 1.6px) 0 0 / 6px 6px}
+.orderRow .orderStep{width:23px;height:30px}
+.orderRow .orderStep:hover:not(:disabled){background:#d5eae1;color:var(--teal)}
+.orderStep:before{content:"";width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:translateY(2px) rotate(-45deg)}
+.orderStep.down:before{transform:translateY(-2px) rotate(135deg)}
+.orderRow.moving{opacity:.34;background:#e3ede7}
+.orderRow.before:after,.orderRow.after:after{content:"";z-index:2;position:absolute;height:3px;background:#128363;left:0;right:0;border-radius:3px}
+.orderRow.before:after{top:-2px}
+.orderRow.after:after{bottom:-2px}
+.orderGhost{position:fixed;z-index:101;border-radius:5px;box-shadow:0 5px 18px #173f3630,0 0 0 1px #218967;cursor:grabbing;pointer-events:none}
+#orderStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#signView:has(.plate){padding:12px 22px 22px}
+#signProof.plate{max-width:none;margin:0 auto auto}
+.platePages{display:grid;align-items:start;justify-content:center;gap:18px;grid-template-columns:repeat(var(--faces),minmax(0,clamp(285px,calc((100dvh - 176px)*.576),510px)))}
+.faceNav:not([hidden])+.platePages{grid-template-columns:repeat(var(--faces),minmax(0,clamp(280px,calc((100dvh - 222px)*.576),510px)))}
+.faceNav{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;font-size:13px;font-variant-numeric:tabular-nums}
+.faceNav button{padding:5px 12px}
+.faceJump{display:flex;align-items:center;gap:5px}
+.faceJump input{font:inherit;color:var(--ink);width:55px;text-align:center;padding:5px 1px 5px 6px;border:1px solid var(--line);border-radius:5px}
+.platePage{min-width:0}
+.plateHead{display:flex;align-items:center;gap:12px;padding:0 2px 8px}
+.plateHead strong{font-size:14px}
+.plateHead button:hover,.orderTop button:hover{background:transparent;text-decoration:underline}
+.platePicture{display:block;position:relative;border:0;background:none;padding:0;width:100%;cursor:zoom-in}
+.orderMark{position:absolute;pointer-events:none;left:2.94%;right:2.94%;background:#0a906511;box-shadow:inset 0 0 0 2px #118665}
+.platePicture:hover{background:transparent}
+#signProof.plate svg{filter:drop-shadow(0 2px 4px #233c4726)}
+#plateZoom{width:min(96vw,880px);height:min(94dvh,1420px);overflow:hidden;background:#e8eeeb}
+#plateZoom[open]{display:flex;flex-direction:column}
+#plateZoom .zoomBody{flex:1;min-height:0;overflow:auto;padding:16px}
+#plateZoom svg{width:100%;height:auto}
+#signBar button{white-space:nowrap}
+@container (max-width:430px){.faceNav{gap:6px}.faceNav button{padding-inline:6px}.faceJump{flex-basis:100%;justify-content:center}}
+@media(min-width:761px) and (max-height:840px){
+ .orderRow{min-height:33px}
+ .orderRow .orderGrip{height:30px}
+ .orderPage{margin-bottom:4px}
+ #orderRows{padding-bottom:4px}
+ .orderFace{padding:4px 0}
+}
+@media(max-width:1120px){#plateOrder{flex-basis:255px}#orderRows{padding-inline:9px}#signView:has(.plate){padding:12px}#signSize{display:none}}
+@media(max-width:930px){#signWorkspace{grid-template-columns:208px minmax(0,1fr)}#signBar{padding:8px;gap:6px;flex-wrap:wrap}#signBar b{font-size:14px}}
+@media(max-width:760px){
+ #signWorkspace{display:block;overflow:auto}
+ #signFields{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ #sign-pole{max-height:140px}
+ #signSwitches{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0}
+ #signBody{display:block}
+ #orderRows{max-height:56dvh}
+ #plateOrder{border-bottom:1px solid var(--line);border-right:0}
+ #signView{display:block}
+ #signBar{position:sticky;top:0;z-index:3}
+ #signBar b{width:100%}
+ .orderRow .orderStep{width:36px;height:36px}
+ .orderRow .orderGrip{width:36px;height:42px}
+}

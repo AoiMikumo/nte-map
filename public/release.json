@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "workshopVersion": "3.5.1",
+  "workshopVersion": "3.5.2",
   "networks": {
     "mikumo": {
       "networkVersion": "1.5",

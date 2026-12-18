@@ -1,0 +1,41 @@
+#signNav{display:flex;align-items:center;height:48px;gap:6px;padding:0 14px;background:#fff;border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}
+#signNav button{padding:5px 15px;border-color:transparent;font-weight:600}
+#signNav button[aria-pressed=true]{color:white;background:var(--teal)}
+main,#signWorkspace{height:calc(100dvh - 48px)}
+#signWorkspace{display:grid;grid-template-columns:270px minmax(0,1fr)}
+#signPanel{overflow:auto;padding:14px;background:var(--panel);border-right:1px solid var(--line)}
+#signFields label{display:flex;align-items:center;gap:6px;margin:-5px 0 12px;cursor:pointer}
+.signField{margin-bottom:10px;min-width:0}
+.signHeading{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.signField small{display:block;margin-top:4px;overflow-wrap:anywhere}
+.signField .sources button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.signField input[type=search]{width:100%;height:33px;border:1px solid var(--line);border-radius:6px;padding:6px 9px;font:inherit;margin-bottom:6px}
+.signList{display:grid;gap:2px;position:relative;max-height:clamp(106px,17dvh,174px);overflow:auto}
+.signList button{padding:5px 8px;border-color:transparent;text-align:left;overflow-wrap:anywhere;background:transparent}
+.signList button:hover{background:#e8efea}
+.signList button[aria-pressed=true]{background:#d9eee3;color:var(--teal);font-weight:bold}
+.signList.lineGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;max-height:190px}
+.lineGrid button{text-align:center;padding:3px 1px;font-size:13px}
+#sign-search+small{margin:0 0 4px}
+#sign-pole{max-height:clamp(160px,34dvh,440px)}
+#signSwitches{margin:12px 0;padding:8px 0;border-block:1px solid var(--line)}
+#signSwitches label{display:flex;align-items:center;gap:6px;cursor:pointer;padding:4px 0}
+#signSwitches label:has(:disabled){color:#7b8884}
+#signInfo{color:#935018;font-size:13px;overflow-wrap:anywhere}
+#signInfo p{margin:8px 0}
+#signAliases summary{color:var(--teal);font-weight:bold;cursor:pointer}
+#signAliases p{color:var(--muted);font-size:13px}
+#signNames label{display:grid;grid-template-columns:1fr 99px;gap:6px;margin:6px 0;align-items:center;overflow-wrap:anywhere}
+#signNames input{width:100%;height:30px;padding:4px 7px;border:1px solid #ced9d2;border-radius:5px;font:inherit}
+#signNames .invalid input{border-color:#bf682c}
+#signStage{display:flex;flex-direction:column;min-height:0;min-width:0}
+#signBar{background:white;display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line)}
+#signBar b{font-size:16px}
+#signView{flex:1;overflow:auto;display:flex;padding:24px;background:#e8eeeb}
+#signProof{margin:auto;width:100%;max-width:1600px}
+#signProof svg{width:100%;height:auto;display:block;box-shadow:0 4px 16px #15352822}
+#signProof.plate{width:100%;max-width:820px}
+#signProof.plate svg{box-shadow:none;filter:drop-shadow(0 5px 9px #15352825)}
+#signProof.empty{color:#82421d;text-align:center;line-height:2;white-space:pre-line}
+@media(max-width:900px){#signWorkspace{grid-template-columns:210px minmax(0,1fr)}#signView{padding:12px}#signBar{padding:8px;flex-wrap:wrap}}
+@media(max-width:600px){#signWorkspace{display:block;overflow:auto}#signPanel{padding:10px}#signFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#signSwitches{margin:4px 0;display:flex;flex-wrap:wrap}#signView{min-height:200px}}
